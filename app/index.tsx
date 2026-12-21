@@ -19,6 +19,7 @@ import FoodCard from '../components/FoodCard';
 import { ALL_CATEGORY } from '../data/menu';
 import { useCartStore } from '../store/cartStore';
 import { useMenuStore } from '../store/menuStore';
+import BottomNav from '../components/BottomNav';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -250,7 +251,7 @@ export default function HomeScreen() {
           }
         />
       )}
-
+    <BottomNav active="home" />
     </SafeAreaView>
   );
 }

@@ -1,0 +1,19 @@
+
+{
+  "cli": {
+    "appVersionSource": "local"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "http://127.0.0.1:3000",
+        "EXPO_PUBLIC_DEMO_401": "0",
+        "EXPO_PUBLIC_DEMO_LOST_RESPONSE": "0"
+      }
+    }
+  }
+}

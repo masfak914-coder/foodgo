@@ -13,6 +13,7 @@ import { useRouter } from 'expo-router';
 
 import FoodImage from '../components/FoodImage';
 import { useCartStore } from '../store/cartStore';
+import BottomNav from '../components/BottomNav';
 
 export default function CartScreen() {
   const router = useRouter();
@@ -225,7 +226,7 @@ export default function CartScreen() {
 
         </View>
       )}
-
+    <BottomNav active="cart" />
     </SafeAreaView>
   );
 }

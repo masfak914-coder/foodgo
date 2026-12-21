@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import BottomNav from '../../components/BottomNav';
 
 import {
   getOrders,
@@ -206,7 +207,7 @@ export default function OrderHistoryScreen() {
           )}
         />
       )}
-
+    <BottomNav active="orders" />
     </SafeAreaView>
   );
 }

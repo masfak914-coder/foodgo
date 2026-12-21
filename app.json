@@ -6,9 +6,36 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "plugins": ["expo-router"],
-    "android": {"package": "com.foodgo.demo"},
-    "ios": {"bundleIdentifier": "com.foodgo.demo"},
-    "web": {"output": "single"}
+    "plugins": [
+      "expo-router",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "android": {
+      "package": "com.foodgo.demo",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.foodgo.demo"
+    },
+    "web": {
+      "output": "single"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "bef12fc5-26bc-4e46-afab-dd838b88952c"
+      }
+    }
   }
 }
