@@ -17,7 +17,6 @@ import { useRouter } from 'expo-router';
 
 import FoodCard from '../components/FoodCard';
 import { ALL_CATEGORY } from '../data/menu';
-import { useCartStore } from '../store/cartStore';
 import { useMenuStore } from '../store/menuStore';
 import BottomNav from '../components/BottomNav';
 
@@ -33,13 +32,6 @@ export default function HomeScreen() {
     error,
     loadMenu,
   } = useMenuStore();
-
-  const cartCount = useCartStore((state) =>
-    state.items.reduce(
-      (total, line) => total + line.quantity,
-      0
-    )
-  );
 
   useEffect(() => {
     void loadMenu();
@@ -60,8 +52,8 @@ export default function HomeScreen() {
     activeCategory === ALL_CATEGORY
       ? items
       : items.filter(
-          (item) => item.category === activeCategory
-        );
+        (item) => item.category === activeCategory
+      );
 
   return (
     <SafeAreaView style={styles.container}>
@@ -69,52 +61,11 @@ export default function HomeScreen() {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerText}>
-          <Text style={styles.logo}>
-            FoodGo
-          </Text>
-
+          <Text style={styles.logo}>FoodGo</Text>
           <Text style={styles.greeting}>
             What would you like to eat?
           </Text>
         </View>
-
-        {/* Order History Button */}
-        <TouchableOpacity
-          style={styles.cartIcon}
-          onPress={() => router.push('/orders')}
-          accessibilityRole="button"
-          accessibilityLabel="My orders"
-        >
-          <Ionicons
-            name="receipt-outline"
-            size={26}
-            color="#C74900"
-          />
-
-          <Text style={styles.cartCount}>
-            Orders
-          </Text>
-        </TouchableOpacity>
-
-        {/* Cart Button */}
-        <TouchableOpacity
-          style={styles.cartIcon}
-          onPress={() => router.push('/cart')}
-          accessibilityRole="button"
-          accessibilityLabel={
-            'Cart, ' + cartCount + ' items'
-          }
-        >
-          <Ionicons
-            name="cart-outline"
-            size={28}
-            color="#C74900"
-          />
-
-          <Text style={styles.cartCount}>
-            {cartCount}
-          </Text>
-        </TouchableOpacity>
       </View>
 
       {(
@@ -207,7 +158,7 @@ export default function HomeScreen() {
                     style={[
                       styles.categoryButton,
                       activeCategory === category &&
-                        styles.activeCategory,
+                      styles.activeCategory,
                     ]}
                     onPress={() =>
                       setSelectedCategory(category)
@@ -217,7 +168,7 @@ export default function HomeScreen() {
                       style={[
                         styles.categoryText,
                         activeCategory === category &&
-                          styles.activeCategoryText,
+                        styles.activeCategoryText,
                       ]}
                     >
                       {category}
@@ -251,7 +202,7 @@ export default function HomeScreen() {
           }
         />
       )}
-    <BottomNav active="home" />
+      <BottomNav active="home" />
     </SafeAreaView>
   );
 }
