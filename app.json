@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "FoodGo",
+    "slug": "foodgo",
+    "scheme": "foodgo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "android": {"package": "com.foodgo.demo"},
+    "ios": {"bundleIdentifier": "com.foodgo.demo"},
+    "web": {"output": "single"}
+  }
+}
