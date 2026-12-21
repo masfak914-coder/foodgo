@@ -4,7 +4,9 @@ const cors = require('cors');
 const { readFileSync } = require('node:fs');
 const { randomUUID } = require('node:crypto');
 const path = require('node:path');
+
 const db = require('./database');
+const { registerTrackingRoutes } = require('./tracking');
 
 const app = express();
 const DELIVERY_FEE = 50;
@@ -31,12 +33,14 @@ function fail(status, code, message, extra = {}) {
 
 // Mock authentication
 function requireUser(req, res, next) {
-  const users = {
-    'Bearer demo-token': 'demo-user',
-    'Bearer second-token': 'second-user',
-  };
+  const auth = req.get('Authorization');
 
-  const user = users[req.get('Authorization')];
+  const user =
+    auth === 'Bearer demo-token'
+      ? 'demo-user'
+      : auth === 'Bearer second-token'
+        ? 'second-user'
+        : null;
 
   if (!user) {
     return res.status(401).json({
@@ -49,7 +53,7 @@ function requireUser(req, res, next) {
   next();
 }
 
-// Validate cart request
+// Validate cart input
 function normalize(body) {
   const { items, expectedTotal } = body || {};
 
@@ -59,7 +63,11 @@ function normalize(body) {
     !Number.isSafeInteger(expectedTotal) ||
     expectedTotal < 0
   ) {
-    fail(400, 'INVALID_CART', 'Cart is invalid or empty.');
+    fail(
+      400,
+      'INVALID_CART',
+      'Cart is invalid or empty.'
+    );
   }
 
   const seen = new Set();
@@ -75,7 +83,11 @@ function normalize(body) {
       !Number.isSafeInteger(line.expectedUnitPrice) ||
       line.expectedUnitPrice < 0
     ) {
-      fail(400, 'INVALID_CART', 'Invalid cart item or quantity.');
+      fail(
+        400,
+        'INVALID_CART',
+        'Invalid cart item or quantity.'
+      );
     }
 
     seen.add(line.menuItemId);
@@ -89,15 +101,17 @@ function normalize(body) {
     a.menuItemId.localeCompare(b.menuItemId)
   );
 
-  return { items: lines, expectedTotal };
+  return {
+    items: lines,
+    expectedTotal,
+  };
 }
 
-// Check actual food prices and availability
+// Validate actual prices and availability
 function validateCart(cart) {
   const menu = readMenu();
   const unavailable = [];
   const lines = [];
-
   let priceChanged = false;
 
   for (const line of cart.items) {
@@ -116,7 +130,11 @@ function validateCart(cart) {
       !Number.isSafeInteger(food.price) ||
       food.price < 0
     ) {
-      fail(500, 'MENU_ERROR', 'Menu price is invalid.');
+      fail(
+        500,
+        'MENU_ERROR',
+        'Menu price is invalid.'
+      );
     }
 
     if (food.price !== line.expectedUnitPrice) {
@@ -149,7 +167,11 @@ function validateCart(cart) {
   const total = subtotal + DELIVERY_FEE;
 
   if (!Number.isSafeInteger(total)) {
-    fail(400, 'INVALID_CART', 'Order total is too large.');
+    fail(
+      400,
+      'INVALID_CART',
+      'Order total is too large.'
+    );
   }
 
   return {
@@ -162,11 +184,12 @@ function validateCart(cart) {
   };
 }
 
-// Read saved order
+// Read confirmed order
 function readOrder(id) {
-  const row = db.prepare(
-    'SELECT * FROM orders WHERE id = ?'
-  ).get(id);
+  const row = db.prepare(`
+    SELECT * FROM orders
+    WHERE id = ?
+  `).get(id);
 
   const lines = db.prepare(`
     SELECT
@@ -190,16 +213,17 @@ function readOrder(id) {
   };
 }
 
-// Existing Day 2 endpoints
+// Health check
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
+// Food menu
 app.get('/menu', (_req, res) => {
   res.json(readMenu());
 });
 
-// Validate checkout
+// Checkout validation
 app.post('/checkout/validate', requireUser, (req, res) => {
   const cart = normalize(req.body);
   const quote = validateCart(cart);
@@ -207,7 +231,7 @@ app.post('/checkout/validate', requireUser, (req, res) => {
   res.json(quote);
 });
 
-// Create order
+// Order creation
 app.post('/orders', requireUser, (req, res) => {
   const { requestId } = req.body || {};
 
@@ -230,13 +254,13 @@ app.post('/orders', requireUser, (req, res) => {
   try {
     // Duplicate order prevention
     const existing = db.prepare(`
-      SELECT id, fingerprint FROM orders
+      SELECT id, fingerprint
+      FROM orders
       WHERE customer_id = ?
       AND request_id = ?
     `).get(req.customerId, requestId);
 
     if (existing) {
-
       if (existing.fingerprint !== fingerprint) {
         fail(
           409,
@@ -252,7 +276,7 @@ app.post('/orders', requireUser, (req, res) => {
       return res.json(order);
     }
 
-    // Revalidate before creating the order
+    // Revalidate before ordering
     const quote = validateCart(cart);
 
     if (quote.priceChanged) {
@@ -300,6 +324,12 @@ app.post('/orders', requireUser, (req, res) => {
 
     db.exec('COMMIT');
 
+    // Simulate lost response after order creation
+    if (req.get('X-Demo-Lose-Response') === '1') {
+      res.destroy();
+      return;
+    }
+
     return res.status(201).json(order);
 
   } catch (error) {
@@ -308,17 +338,23 @@ app.post('/orders', requireUser, (req, res) => {
   }
 });
 
+// Day 4: Order history and tracking routes
+registerTrackingRoutes(app, requireUser);
+
+// Unknown routes
 app.use((_req, res) => {
   res.status(404).json({
     error: 'Route not found',
   });
 });
 
-// Error handling
+// Global error handling
 app.use((error, _req, res, _next) => {
   const status = error.status || 500;
 
-  if (status >= 500) console.error(error);
+  if (status >= 500) {
+    console.error(error);
+  }
 
   res.status(status).json({
     code: error.code || 'SERVER_ERROR',
@@ -329,6 +365,7 @@ app.use((error, _req, res, _next) => {
   });
 });
 
+// Start server
 if (require.main === module) {
   const port = Number(process.env.PORT || 3000);
 

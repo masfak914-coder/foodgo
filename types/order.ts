@@ -35,3 +35,20 @@ export interface Order extends Omit<Quote, 'priceChanged'> {
   status: string;
   createdAt: string;
 }
+
+export type DeliveryStatus =
+  | 'CONFIRMED'
+  | 'PREPARING'
+  | 'OUT_FOR_DELIVERY'
+  | 'DELIVERED'
+  | 'CANCELLED';
+
+export interface StatusEvent {
+  status: DeliveryStatus;
+  occurredAt: string;
+}
+
+export interface TrackedOrder extends Order {
+  status: DeliveryStatus;
+  statusEvents: StatusEvent[];
+}

@@ -14,7 +14,9 @@ const config = {
   },
 };
 
-export async function validateCheckout(cart: CheckoutCart) {
+export async function validateCheckout(
+  cart: CheckoutCart
+) {
   const response = await api.post<Quote>(
     '/checkout/validate',
     cart,
@@ -24,11 +26,21 @@ export async function validateCheckout(cart: CheckoutCart) {
   return response.data;
 }
 
-export async function createOrder(request: CheckoutRequest) {
+export async function createOrder(
+  request: CheckoutRequest
+) {
   const response = await api.post<Order>(
     '/orders',
     request,
-    config
+    {
+      headers: {
+        ...config.headers,
+
+        ...(process.env.EXPO_PUBLIC_DEMO_LOST_RESPONSE === '1'
+          ? { 'X-Demo-Lose-Response': '1' }
+          : {}),
+      },
+    }
   );
 
   const order = response.data;

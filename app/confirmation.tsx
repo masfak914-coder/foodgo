@@ -38,13 +38,12 @@ export default function ConfirmationScreen() {
 
         <Text style={styles.title}>
           {id
-            ? 'Order Confirmed!'
+            ? 'Order Received!'
             : 'Order not found'}
         </Text>
 
         {!!id && (
           <View style={styles.card}>
-
             <Text style={styles.label}>
               Order ID
             </Text>
@@ -54,24 +53,34 @@ export default function ConfirmationScreen() {
             </Text>
 
             <Text style={styles.label}>
-              Order Status
-            </Text>
-
-            <Text style={styles.status}>
-              Confirmed
-            </Text>
-
-            <Text style={styles.label}>
               Total
             </Text>
 
             <Text style={styles.total}>
               Rs. {total}
             </Text>
-
           </View>
         )}
 
+        {/* Track Order Button */}
+        {!!id && (
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() =>
+              router.replace({
+                pathname: '/orders/[id]',
+                params: { id },
+              })
+            }
+            accessibilityRole="button"
+          >
+            <Text style={styles.buttonText}>
+              Track Order
+            </Text>
+          </TouchableOpacity>
+        )}
+
+        {/* Back to Menu */}
         <TouchableOpacity
           style={styles.button}
           onPress={() => router.replace('/')}
@@ -119,11 +128,6 @@ const styles = StyleSheet.create({
   id: {
     fontSize: 14,
     color: '#222',
-  },
-  status: {
-    fontSize: 19,
-    color: '#166534',
-    fontWeight: 'bold',
   },
   total: {
     fontSize: 26,

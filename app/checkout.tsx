@@ -14,6 +14,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+
 import * as Crypto from 'expo-crypto';
 import axios from 'axios';
 
@@ -78,7 +79,6 @@ export default function CheckoutScreen() {
     if (locked.current) return;
     if (!items.length && !pending) return;
 
-    // Accept updated prices
     if (
       !pending &&
       validQuote?.priceChanged &&
@@ -98,8 +98,7 @@ export default function CheckoutScreen() {
     let sending = false;
 
     try {
-
-      // Validate prices and availability
+      // Validate checkout
       if (!request && !validQuote) {
         const result = await validateCheckout({
           items: items.map((line) => ({
@@ -118,7 +117,7 @@ export default function CheckoutScreen() {
         return;
       }
 
-      // Create a new checkout request
+      // Create a unique checkout request
       if (!request && validQuote) {
         const nextRequest = {
           requestId: Crypto.randomUUID(),
@@ -141,7 +140,7 @@ export default function CheckoutScreen() {
 
       if (!request) return;
 
-      // Save the same request before sending
+      // Persist pending request before sending
       useCartStore
         .getState()
         .beginCheckout(request);
@@ -150,13 +149,15 @@ export default function CheckoutScreen() {
 
       sending = true;
 
-      // Create order
       const order = await createOrder(request);
 
-      // Clear cart only after successful response
+      // Save successful order ID and clear cart
       useCartStore
         .getState()
-        .finishCheckout(request.requestId);
+        .finishCheckout(
+          request.requestId,
+          order.id
+        );
 
       try {
         await flushCart();
@@ -188,6 +189,7 @@ export default function CheckoutScreen() {
         code === 'INVALID_CART' ||
         code === 'INVALID_REQUEST';
 
+      // Clear pending request only after a definite rejection
       if (sending && request && rejected) {
         useCartStore
           .getState()
@@ -202,15 +204,18 @@ export default function CheckoutScreen() {
           setError(
             'Storage could not be updated. Please retry.'
           );
+
           return;
         }
       }
 
+      // Price changed
       if (code === 'PRICE_CHANGED' && data?.quote) {
         setQuote(data.quote);
         setCheckedCart(cartKey);
         setAccepted(false);
 
+      // Food unavailable
       } else if (code === 'UNAVAILABLE') {
         setQuote(null);
 
@@ -222,6 +227,7 @@ export default function CheckoutScreen() {
           )
         );
 
+      // Unknown order outcome
       } else if (request && !rejected) {
         setError(
           'Order not yet confirmed. Retry the same request. Your cart is safe.'
@@ -257,6 +263,7 @@ export default function CheckoutScreen() {
   return (
     <SafeAreaView style={styles.container}>
 
+      {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.back}
@@ -265,7 +272,10 @@ export default function CheckoutScreen() {
           accessibilityLabel="Go back"
           disabled={busy}
         >
-          <Ionicons name="arrow-back" size={24} />
+          <Ionicons
+            name="arrow-back"
+            size={24}
+          />
         </TouchableOpacity>
 
         <Text style={styles.title}>
@@ -286,6 +296,7 @@ export default function CheckoutScreen() {
           </View>
         )}
 
+        {/* Food Items */}
         <View style={styles.card}>
           <Text style={styles.heading}>
             Order Summary
@@ -320,6 +331,7 @@ export default function CheckoutScreen() {
           })}
         </View>
 
+        {/* Payment Summary */}
         <View style={styles.card}>
           <Text style={styles.heading}>
             Payment Summary
@@ -341,7 +353,8 @@ export default function CheckoutScreen() {
 
             <Text>
               Rs. {
-                validQuote?.deliveryFee ?? DELIVERY_FEE
+                validQuote?.deliveryFee ??
+                DELIVERY_FEE
               }
             </Text>
           </View>
@@ -363,6 +376,7 @@ export default function CheckoutScreen() {
           </Text>
         </View>
 
+        {/* Price Change Warning */}
         {validQuote?.priceChanged && (
           <View style={styles.warning}>
             <Text style={styles.warningTitle}>
@@ -385,6 +399,7 @@ export default function CheckoutScreen() {
           </View>
         )}
 
+        {/* Error Message */}
         {!!error && (
           <View style={styles.error}>
             <Text style={styles.errorText}>
@@ -395,6 +410,7 @@ export default function CheckoutScreen() {
 
       </ScrollView>
 
+      {/* Checkout Button */}
       <View style={styles.footer}>
         <TouchableOpacity
           style={[
@@ -417,6 +433,7 @@ export default function CheckoutScreen() {
           )}
         </TouchableOpacity>
       </View>
+
     </SafeAreaView>
   );
 }

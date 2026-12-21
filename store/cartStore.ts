@@ -1,5 +1,6 @@
 
 import { create } from 'zustand';
+
 import {
   persist,
   createJSONStorage,
@@ -18,6 +19,7 @@ export interface CartLine {
 interface CartState {
   items: CartLine[];
   pending: CheckoutRequest | null;
+  lastOrderId: string | null;
 
   addToCart: (item: MenuItem, quantity: number) => void;
   increaseQuantity: (id: string) => void;
@@ -27,7 +29,7 @@ interface CartState {
 
   beginCheckout: (request: CheckoutRequest) => void;
   releaseCheckout: (id: string) => void;
-  finishCheckout: (id: string) => void;
+  finishCheckout: (id: string, orderId: string) => void;
 }
 
 let writes: Promise<unknown> = Promise.resolve();
@@ -52,13 +54,16 @@ export const useCartStore = create<CartState>()(
     (set) => ({
       items: [],
       pending: null,
+      lastOrderId: null,
 
       addToCart: (item, quantity) => {
         if (
           !item.available ||
           !Number.isSafeInteger(quantity) ||
           quantity < 1
-        ) return;
+        ) {
+          return;
+        }
 
         set((state) => {
           if (state.pending) return state;
@@ -146,7 +151,9 @@ export const useCartStore = create<CartState>()(
 
       clearCart: () =>
         set((state) =>
-          state.pending ? state : { items: [] }
+          state.pending
+            ? state
+            : { items: [] }
         ),
 
       beginCheckout: (request) =>
@@ -161,12 +168,13 @@ export const useCartStore = create<CartState>()(
             : state
         ),
 
-      finishCheckout: (id) =>
+      finishCheckout: (id, orderId) =>
         set((state) =>
           state.pending?.requestId === id
             ? {
                 pending: null,
                 items: [],
+                lastOrderId: orderId,
               }
             : state
         ),
@@ -193,6 +201,7 @@ export const useCartStore = create<CartState>()(
       partialize: (state) => ({
         items: state.items,
         pending: state.pending,
+        lastOrderId: state.lastOrderId,
       }),
 
       skipHydration: true,
