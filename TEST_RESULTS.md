@@ -492,21 +492,21 @@ The following filenames define the expected evidence structure for native-device
 
 | Evidence ID | Related Tests | Evidence File | Status |
 |---|---|---|---|
-| EVD-01 | MENU-01 | `screenshots/home.png` | PENDING |
-| EVD-02 | MENU-04 | `screenshots/food-details.png` | PENDING |
-| EVD-03 | CART-06 | `screenshots/cart.png` | PENDING |
-| EVD-04 | PRICE-01 | `screenshots/checkout.png` | PENDING |
-| EVD-05 | PRICE-06 | `screenshots/price-change.png` | PENDING |
-| EVD-06 | PRICE-09 | `screenshots/unavailable.png` | PENDING |
-| EVD-07 | ORDER-07 | `screenshots/retry.png` | PENDING |
-| EVD-08 | ORDER-08 | `screenshots/confirmation.png` | PENDING |
-| EVD-09 | TRACK-03 | `screenshots/tracking.png` | PENDING |
-| EVD-10 | TRACK-11 | `screenshots/history.png` | PENDING |
-| EVD-11 | TRACK-10 | `screenshots/cancelled.png` | PENDING |
-| EVD-12 | AUTH-04 | `screenshots/session-expired.png` | PENDING |
-| EVD-13 | NET-01 | `screenshots/network-error.png` | PENDING |
-| EVD-14 | UI-01 | `screenshots/small-screen.png` | PENDING |
-| EVD-15 | UI-02 | `screenshots/large-screen.png` | PENDING |
+| EVD-01 | MENU-01 | `screenshots/home.jpeg` | PENDING |
+| EVD-02 | MENU-04 | `screenshots/food-details.jpeg` | PENDING |
+| EVD-03 | CART-06 | `screenshots/cart.jpeg` | PENDING |
+| EVD-04 | PRICE-01 | `screenshots/checkout.jpeg` | PENDING |
+| EVD-05 | PRICE-06 | `screenshots/price-change.jpeg` | PENDING |
+| EVD-06 | PRICE-09 | `screenshots/unavailable.jpeg` | PENDING |
+| EVD-07 | ORDER-07 | `screenshots/retry.jpeg` | PENDING |
+| EVD-08 | ORDER-08 | `screenshots/confirmation.jpeg` | PENDING |
+| EVD-09 | TRACK-03 | `screenshots/tracking.jpeg` | PENDING |
+| EVD-10 | TRACK-11 | `screenshots/history.jpeg` | PENDING |
+| EVD-11 | TRACK-10 | `screenshots/cancelled.jpeg` | PENDING |
+| EVD-12 | AUTH-04 | `screenshots/session-expired.jpeg` | PENDING |
+| EVD-13 | NET-01 | `screenshots/network-error.jpeg` | PENDING |
+| EVD-14 | UI-01 | `screenshots/small-screen.jpeg` | PENDING |
+| EVD-15 | UI-02 | `screenshots/large-screen.jpeg` | PENDING |
 
 Pricing and lost-response demonstrations should also capture backend fixture values or database evidence alongside the visible application behavior.
 
