@@ -127,19 +127,19 @@ The following screenshots illustrate the main application workflow and failure r
 
 | Home | Food Details | Shopping Cart |
 |:---:|:---:|:---:|
-| <img src="./screenshots/home.jpeg" width="220" alt="FoodGo home screen"> | <img src="./screenshots/food-details.png" width="220" alt="Food details screen"> | <img src="./screenshots/cart.png" width="220" alt="Shopping cart screen"> |
+| <img src="./screenshots/home.jpeg" width="220" alt="FoodGo home screen"> | <img src="./screenshots/food-details.jpeg" width="220" alt="Food details screen"> | <img src="./screenshots/cart.jpeg" width="220" alt="Shopping cart screen"> |
 
 ### Checkout and Delivery
 
 | Checkout | Order Confirmation | Delivery Tracking |
 |:---:|:---:|:---:|
-| <img src="./screenshots/checkout.jpeg" width="220" alt="Checkout review"> | <img src="./screenshots/confirmation.png" width="220" alt="Order confirmation"> | <img src="./screenshots/tracking.png" width="220" alt="Delivery tracking"> |
+| <img src="./screenshots/checkout.jpeg" width="220" alt="Checkout review"> | <img src="./screenshots/confirmation.jpeg" width="220" alt="Order confirmation"> | <img src="./screenshots/tracking.jpeg" width="220" alt="Delivery tracking"> |
 
 ### Order History and Failure Recovery
 
 | Order History | Price Change | Safe Retry |
 |:---:|:---:|:---:|
-| <img src="./screenshots/history.jpeg" width="220" alt="Order history"> | <img src="./screenshots/price-change.png" width="220" alt="Price change confirmation"> | <img src="./screenshots/retry.png" width="220" alt="Lost response recovery"> |
+| <img src="./screenshots/history.jpeg" width="220" alt="Order history"> | <img src="./screenshots/price-change.jpeg" width="220" alt="Price change confirmation"> | <img src="./screenshots/retry.jpeg" width="220" alt="Lost response recovery"> |
 
 ---
 
