@@ -1,4 +1,3 @@
-
 import { api } from './api';
 
 import type {
@@ -29,6 +28,24 @@ export async function validateCheckout(
 export async function createOrder(
   request: CheckoutRequest
 ) {
+  const lostResponseEnabled =
+    process.env.EXPO_PUBLIC_DEMO_LOST_RESPONSE === '1';
+
+  console.log(
+    'Lost Response Environment:',
+    process.env.EXPO_PUBLIC_DEMO_LOST_RESPONSE
+  );
+
+  console.log(
+    'Lost Response Enabled:',
+    lostResponseEnabled
+  );
+
+  console.log(
+    'Checkout Request ID:',
+    request.requestId
+  );
+
   const response = await api.post<Order>(
     '/orders',
     request,
@@ -36,11 +53,16 @@ export async function createOrder(
       headers: {
         ...config.headers,
 
-        ...(process.env.EXPO_PUBLIC_DEMO_LOST_RESPONSE === '1'
+        ...(lostResponseEnabled
           ? { 'X-Demo-Lose-Response': '1' }
           : {}),
       },
     }
+  );
+
+  console.log(
+    'Order Response Status:',
+    response.status
   );
 
   const order = response.data;

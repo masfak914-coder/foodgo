@@ -325,8 +325,26 @@ app.post('/orders', requireUser, (req, res) => {
     db.exec('COMMIT');
 
     // Simulate lost response after order creation
+    // Simulate a committed order followed by a lost response
     if (req.get('X-Demo-Lose-Response') === '1') {
-      res.destroy();
+      console.log('================================');
+      console.log('LOST RESPONSE SIMULATION');
+      console.log('Order successfully committed');
+      console.log('Order ID:', order.id);
+      console.log('Request ID:', requestId);
+      console.log('Withholding response for 12 seconds');
+      console.log('================================');
+
+      const timer = setTimeout(() => {
+        if (!res.destroyed) {
+          res.destroy();
+        }
+      }, 12000);
+
+      res.once('close', () => {
+        clearTimeout(timer);
+      });
+
       return;
     }
 
