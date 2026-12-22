@@ -10,7 +10,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "EXPO_PUBLIC_API_URL",
+        "EXPO_PUBLIC_API_URL": "192.168.43.174:3000",
         "EXPO_PUBLIC_DEMO_401": "0",
         "EXPO_PUBLIC_DEMO_LOST_RESPONSE": "0"
       }

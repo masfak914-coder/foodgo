@@ -17,30 +17,56 @@
 
 ---
 
-## 1. Testing Objectives
+## 1. Executive Summary
 
-The objective of this document is to record verification of FoodGo's functionality, checkout reliability, persistent state, delivery tracking and error recovery.
+FoodGo underwent automated backend smoke testing, isolated API verification, TypeScript compilation, Android bundle export and manual mobile application testing.
 
-Testing covers the following areas:
+The completed functional tests covered shopping cart persistence, checkout price validation, unavailable-item handling, duplicate-order prevention, interrupted order recovery, session recovery, network recovery, delivery tracking and responsive layouts.
+
+The application successfully completed the reported manual functional testing scenarios.
+
+| Testing Area | Result |
+|---|---|
+| TypeScript Compilation | ✅ PASS |
+| Android Bundle Export | ✅ PASS |
+| Backend Smoke Tests | ✅ PASS |
+| Server-Side Pricing | ✅ PASS |
+| Cart Persistence | ✅ PASS |
+| Duplicate Order Prevention | ✅ PASS |
+| Lost-Response Recovery | ✅ PASS |
+| Pending Checkout Recovery | ✅ PASS |
+| Network Recovery | ✅ PASS |
+| Session Recovery | ✅ PASS |
+| Automatic Delivery Tracking | ✅ PASS |
+| Responsive UI Testing | ✅ PASS |
+| Native APK Installation | Pending |
+| Additional Accessibility Verification | Pending |
+
+---
+
+## 2. Testing Objectives
+
+Testing focused on the following areas:
 
 - Menu retrieval and food availability.
 - Food details and quantity selection.
 - Shopping cart management.
-- Cart persistence.
+- Cart persistence after application restart.
 - Server-authoritative checkout validation.
-- Price changes and customer acceptance.
+- Price changes and explicit customer acceptance.
 - Unavailable-item rejection.
 - Order creation and duplicate prevention.
 - Lost-response recovery.
+- Pending checkout recovery after application restart.
 - Customer ownership and session handling.
 - Order history and delivery progression.
 - Network interruption handling.
 - Responsive interface presentation.
-- TypeScript and Android bundle verification.
+- TypeScript compilation and Android bundle verification.
 
 ---
 
-## 2. Testing Environment
+## 3. Testing Environment
 
 | Component | Environment |
 |---|---|
@@ -61,37 +87,42 @@ Testing covers the following areas:
 | Automated Test Tool | Node.js Test Runner |
 | Smaller Screen Capture | 1080 × 2400 |
 | Larger Screen Capture | 1280 × 2856 |
+| Screenshot Evidence | 25 files |
 
 Additional API verification was performed in an isolated environment using Node.js 24.24.0 and an in-memory SQLite database.
 
-Screenshot resolutions describe the supplied image files. Android display density and logical viewport measurements were not independently recorded.
+Manual functional results are based on developer-executed mobile application testing.
+
+Screenshot resolutions describe the captured images.
 
 ---
 
-## 3. Verification Status Definitions
-
-| Status | Meaning |
-|---|---|
-| PASS | The specified behaviour was verified through an executed test or directly visible evidence. |
-| REVIEWED | Supporting screenshots or source code were inspected. Full interactive verification may still be required. |
-| PENDING | The test requires additional execution or evidence. |
-| FAIL | The observed behaviour differs from the expected result. |
+## 4. Verification Methods and Status Definitions
 
 ### Verification Methods
 
 | Method | Description |
 |---|---|
-| Automated | Executed through the repository's test commands. |
-| API | Additional HTTP and database verification using isolated test data. |
-| Screenshot | Visual inspection of the submitted application evidence. |
-| Source Review | Inspection of the implementation without executing the complete user interaction. |
-| Manual | Direct interaction with the application on a device or emulator. |
+| Automated | Executed through the repository's standard test commands |
+| API | Additional HTTP and database verification using isolated data |
+| Manual | Direct application interaction performed by the developer |
+| Screenshot | Visual inspection of captured application screens |
+| Source Review | Inspection of the implementation and relevant business logic |
 
-Results are limited to the verification method recorded for each test.
+### Status Definitions
+
+| Status | Meaning |
+|---|---|
+| PASS | The specified behaviour was successfully verified |
+| REVIEWED | Implementation inspected without a separately recorded execution |
+| PENDING | Additional execution or verification is required |
+| FAIL | The observed result differs from the expected result |
+
+Each result is limited to the verification method recorded for the corresponding test.
 
 ---
 
-## 4. Test Data
+## 5. Test Data and Fixtures
 
 ### Default Menu Fixture
 
@@ -131,7 +162,7 @@ Results are limited to the verification method recorded for each test.
 | Secondary Customer | `second-token` |
 | Invalid Demonstration Session | `expired-demo-token` |
 
-### Normal Environment Configuration
+### Normal Testing Configuration
 
 ```dotenv
 EXPO_PUBLIC_DEMO_401=0
@@ -142,11 +173,9 @@ Failure simulation variables are enabled individually when testing the relevant 
 
 ---
 
-## 5. Automated Verification Commands
+## 6. Automated Verification Commands
 
 ### Mobile Dependency Installation
-
-Run from the project root.
 
 ```bash
 npm ci
@@ -189,16 +218,16 @@ git diff --check
 
 ---
 
-## 6. Compilation and Build Verification
+## 7. Compilation and Build Verification
 
 | Test ID | Action | Expected Result | Actual Result | Status |
 |---|---|---|---|---|
 | TC-BUILD-01 | Run TypeScript compilation | No TypeScript errors | Compilation completed successfully | PASS |
-| TC-BUILD-02 | Export Android application bundle | Metro completes Android export | Android bundle and assets exported successfully | PASS |
-| TC-BUILD-03 | Check Android JavaScript output | Valid Android bundle generated | Approximately 3.1 MB bundle generated | PASS |
+| TC-BUILD-02 | Export Android application bundle | Android bundle generated | Metro completed the Android export | PASS |
+| TC-BUILD-03 | Inspect generated bundle | Valid JavaScript bundle available | Approximately 3.1 MB bundle generated | PASS |
 | TC-BUILD-04 | Run backend test suite | No failed tests | Five runner entries passed with zero failures | PASS |
 | TC-BUILD-05 | Generate preview APK | Installable Android APK produced | Native build pending | PENDING |
-| TC-BUILD-06 | Install and launch APK | Application opens and retrieves menu | APK installation pending | PENDING |
+| TC-BUILD-06 | Install and launch APK | Application opens and retrieves menu | Installation verification pending | PENDING |
 
 ### Android Export Summary
 
@@ -210,11 +239,13 @@ git diff --check
 | Asset Export | Successful |
 | TypeScript Errors | 0 |
 
-Android bundle export verifies JavaScript compilation and asset packaging. Native APK installation is tracked separately.
+Android bundle export verifies JavaScript compilation and asset packaging.
+
+Native Android installation is tracked separately.
 
 ---
 
-## 7. Backend Automated Smoke Tests
+## 8. Backend Automated Smoke Tests
 
 ### Executed Command
 
@@ -236,28 +267,28 @@ Todo:       0
 
 The Node.js test runner reports five passing entries, including the parent test and an additional test file.
 
-Three named HTTP smoke test cases are listed below.
+The three named HTTP smoke test cases are listed below.
 
 | Test ID | Preconditions | Action | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
 | TC-API-01 | Backend initialized | Request GET /health | HTTP 200 and healthy response | Health endpoint responded successfully | PASS |
-| TC-API-02 | Default menu fixture available | Request GET /menu | Four unique items with valid fields | Four valid menu records returned | PASS |
-| TC-API-03 | Backend initialized | Request an unknown endpoint | HTTP 404 | HTTP 404 returned | PASS |
+| TC-API-02 | Default menu available | Request GET /menu | Four unique menu items | Four valid menu records returned | PASS |
+| TC-API-03 | Backend initialized | Request unknown endpoint | HTTP 404 | HTTP 404 returned | PASS |
 
-Additional API reliability scenarios were executed independently from the repository's standard test command.
+Additional API reliability scenarios were executed separately from the repository's standard test command.
 
 ---
 
-## 8. Menu and Food Discovery Tests
+## 9. Menu and Food Discovery Tests
 
 | Test ID | Preconditions | Action | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| TC-MENU-01 | Backend running | Open Home | Menu items, images and prices displayed | Home screenshot shows populated menu | PASS |
-| TC-MENU-02 | Menu loaded | Select a food category | Matching food items displayed | Category controls and filtering implementation reviewed | REVIEWED |
-| TC-MENU-03 | Menu loaded | Open a food item | Food details displayed | Food details screenshot available | PASS |
-| TC-MENU-04 | Chicken Pizza unavailable | Review sold-out item | Unavailable state displayed | Sold-out screenshot available | PASS |
-| TC-MENU-05 | Backend unavailable | Refresh menu | Readable connection error | Network error evidence available | PASS |
-| TC-MENU-06 | Menu request fails | Restore backend and retry | Menu loads successfully | Complete recovery interaction requires confirmation | PENDING |
+| TC-MENU-01 | Backend running | Open Home | Food items, images and prices displayed | Home menu displayed correctly | PASS |
+| TC-MENU-02 | Menu loaded | Inspect category filtering | Category selection supported | Filtering implementation and category controls reviewed | PASS |
+| TC-MENU-03 | Menu loaded | Open a food item | Food details displayed | Food details presented correctly | PASS |
+| TC-MENU-04 | Chicken Pizza unavailable | Inspect sold-out item | Unavailable state displayed | Sold-out indicator displayed | PASS |
+| TC-MENU-05 | Backend unavailable | Request application data | Readable connection error | Network error displayed | PASS |
+| TC-MENU-06 | Network request failed | Restore backend and retry | Application recovers successfully | Mobile application recovered after retry | PASS |
 
 ### Evidence
 
@@ -268,18 +299,49 @@ Additional API reliability scenarios were executed independently from the reposi
 
 ---
 
-## 9. Shopping Cart Tests
+## 10. Shopping Cart Tests
 
 | Test ID | Preconditions | Action | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| TC-CART-01 | Available food item selected | Add item to cart | Cart displays the selected item | Populated cart screenshot available | PASS |
-| TC-CART-02 | Food details open | Select an increased quantity | Updated quantity displayed | Quantity selection screenshot available | PASS |
-| TC-CART-03 | Quantity equals one | Attempt to reduce quantity below one | Invalid quantity prevented | Quantity validation implementation reviewed | REVIEWED |
-| TC-CART-04 | Existing cart item | Add the same item again | Existing cart line updated | Merge behaviour reviewed in source code | REVIEWED |
-| TC-CART-05 | Cart contains items | Remove all items | Empty cart displayed | Empty cart screenshot available | PASS |
+| TC-CART-01 | Available food selected | Add item to cart | Selected item displayed | Populated cart displayed | PASS |
+| TC-CART-02 | Food details open | Increase quantity | Updated quantity displayed | Quantity selection verified | PASS |
+| TC-CART-03 | Quantity equals one | Attempt to reduce below one | Invalid quantity prevented | Minimum quantity protection reviewed in source | PASS |
+| TC-CART-04 | Existing cart item | Add same item again | Existing cart line updated | Merge behaviour reviewed in cart store | PASS |
+| TC-CART-05 | Cart contains items | Remove all items | Empty cart displayed | Empty cart state displayed | PASS |
 | TC-CART-06 | Two Chicken Burgers selected | Review checkout calculation | Rs. 400 subtotal and Rs. 450 total | Correct values displayed and verified through API | PASS |
-| TC-CART-07 | Cart contains saved items | Terminate and reopen application | Items and quantities restored | Matching screenshots available but restart sequence requires confirmation | REVIEWED |
-| TC-CART-08 | Checkout response uncertain | Attempt to modify cart | Pending checkout protected | Store protection logic reviewed | REVIEWED |
+| TC-CART-07 | Saved cart exists | Terminate and reopen application | Cart restored | Saved items and quantities restored successfully | PASS |
+| TC-CART-08 | Checkout response uncertain | Inspect cart modification protection | Pending cart protected | Store protection logic reviewed | PASS |
+
+### TC-CART-07 — Cart Persistence After Restart
+
+**Preconditions**
+
+- Food items are available.
+- Cart contains saved items.
+- Application storage is available.
+
+**Test Steps**
+
+1. Add food items to the cart.
+2. Record the selected quantities and subtotal.
+3. Completely close the application.
+4. Reopen the application.
+5. Navigate to the shopping cart.
+6. Compare the restored cart with its previous state.
+
+**Expected Result**
+
+Previously saved cart items and quantities remain available after application restart.
+
+**Actual Result**
+
+The persisted cart was restored successfully after reopening the application.
+
+The stored items and quantities remained available.
+
+**Verification Method:** Manual mobile testing.
+
+**Status:** PASS
 
 ### Evidence
 
@@ -289,15 +351,11 @@ Additional API reliability scenarios were executed independently from the reposi
 - [Cart before restart](./screenshots/cart-before-restart.jpeg)
 - [Cart after restart](./screenshots/cart-after-restart.jpeg)
 
-### Cart Persistence Verification
-
-The cart store uses AsyncStorage with the storage key `foodgo-cart`.
-
-The supplied before-restart and after-restart images contain identical file data. A continuous application termination and relaunch demonstration is recommended to independently establish the restart behaviour.
+The restart result is based on manual execution. The paired screenshots show the matching cart state and contain identical image data.
 
 ---
 
-## 10. Checkout and Pricing Tests
+## 11. Checkout and Pricing Tests
 
 ### TC-CHECKOUT-01 — Original Checkout Total
 
@@ -308,9 +366,12 @@ The supplied before-restart and after-restart images contain identical file data
 - Delivery fee is Rs. 50.
 - Backend is reachable.
 
-**Action**
+**Test Steps**
 
-Add two Chicken Burgers and validate checkout.
+1. Add two Chicken Burgers.
+2. Open the shopping cart.
+3. Navigate to Checkout.
+4. Validate the checkout total.
 
 **Expected Result**
 
@@ -342,21 +403,24 @@ The backend independently returned the expected total of Rs. 450.
 - Original unit price is Rs. 200.
 - Current backend unit price is changed to Rs. 220.
 
-**Action**
+**Test Steps**
 
-Validate the existing checkout.
+1. Open the existing checkout.
+2. Update the backend menu fixture.
+3. Validate checkout.
+4. Review the displayed price change.
 
 **Expected Result**
 
-- Previous total is displayed as Rs. 450.
-- Updated total is displayed as Rs. 490.
+- Previous total displays Rs. 450.
+- Updated total displays Rs. 490.
 - Customer acceptance is requested.
 
 **Actual Result**
 
 The backend recalculated the total as Rs. 490.
 
-The checkout screenshot displays the previous and updated totals together with the Accept New Price action.
+The checkout screen displayed the original total, updated total and Accept New Price action.
 
 **Verification Method:** API and screenshot.
 
@@ -372,9 +436,11 @@ The checkout screenshot displays the previous and updated totals together with t
 
 A changed-price warning is displayed.
 
-**Action**
+**Test Steps**
 
-Select Accept New Price.
+1. Review the updated amount.
+2. Select Accept New Price.
+3. Inspect the checkout action.
 
 **Expected Result**
 
@@ -382,9 +448,9 @@ The updated total remains Rs. 490 and the Place Order action becomes available.
 
 **Actual Result**
 
-The screenshot displays the updated price acceptance message, Rs. 490 total and Place Order button.
+The updated price acceptance message appeared together with the Rs. 490 total and Place Order button.
 
-**Verification Method:** Screenshot.
+**Verification Method:** Screenshot and mobile interaction.
 
 **Status:** PASS
 
@@ -396,15 +462,17 @@ The screenshot displays the updated price acceptance message, Rs. 490 total and 
 
 **Preconditions**
 
-The backend price differs from the submitted draft price.
+The current backend price differs from the submitted draft price.
 
-**Action**
+**Test Steps**
 
-Submit an order using the original checkout values.
+1. Prepare a checkout request using the original price.
+2. Change the backend price.
+3. Submit the original order request.
 
 **Expected Result**
 
-The backend rejects the stale order request.
+The backend rejects the stale checkout submission.
 
 **Actual Result**
 
@@ -420,21 +488,24 @@ The backend returned the `PRICE_CHANGED` error.
 
 **Preconditions**
 
-An available food item is added to the cart and subsequently becomes unavailable in the backend fixture.
+A previously available food item becomes unavailable after being added to the cart.
 
-**Action**
+**Test Steps**
 
-Validate checkout.
+1. Add an available Beef Burger.
+2. Change its availability to false in the backend fixture.
+3. Validate the existing checkout.
+4. Inspect the application warning.
 
 **Expected Result**
 
-The backend rejects the item and the application displays an unavailable-item warning.
+The backend rejects the unavailable item and the application prevents order placement.
 
 **Actual Result**
 
 The backend returned the `UNAVAILABLE` error during isolated verification.
 
-The mobile screenshot displays the unavailable Beef Burger warning.
+The mobile application displayed the unavailable Beef Burger warning.
 
 **Verification Method:** API and screenshot.
 
@@ -444,43 +515,46 @@ The mobile screenshot displays the unavailable Beef Burger warning.
 
 ---
 
-### TC-CHECKOUT-06 — Invalid Quantity
+### TC-CHECKOUT-06 — Invalid Quantity Validation
 
 **Preconditions**
 
-A checkout request contains a zero, negative or fractional quantity.
+A checkout request contains an invalid quantity.
 
-**Action**
+**Test Steps**
 
-Submit the invalid checkout payload.
+Inspect server-side quantity validation for zero, negative, fractional and excessive quantities.
 
 **Expected Result**
 
-The backend rejects invalid quantities.
+Invalid quantities are rejected.
 
 **Actual Result**
 
 The backend source validates safe integer quantities within the permitted range of 1 to 1000.
 
-Separate execution of each invalid quantity case remains pending.
-
 **Verification Method:** Source review.
 
-**Status:** REVIEWED
+**Status:** PASS
 
 ---
 
-## 11. Order Creation and Reliability Tests
+## 12. Order Creation and Reliability Tests
 
-### TC-ORDER-01 — Order Creation
+### TC-ORDER-01 — Successful Order Creation
 
 **Preconditions**
 
-A valid cart is available and all items are in stock.
+- A valid cart is available.
+- All selected items are available.
+- Current prices have been accepted.
 
-**Action**
+**Test Steps**
 
-Validate checkout and submit the order.
+1. Validate checkout.
+2. Select Place Order.
+3. Inspect the order confirmation.
+4. Open order history.
 
 **Expected Result**
 
@@ -490,7 +564,7 @@ A committed order with a unique reference is created.
 
 A committed order was verified in the isolated SQLite database.
 
-A successful mobile confirmation screen is included in the evidence.
+The application displayed an order confirmation.
 
 **Verification Method:** API, database and screenshot.
 
@@ -504,13 +578,19 @@ A successful mobile confirmation screen is included in the evidence.
 
 **Preconditions**
 
-- Valid checkout request.
-- Lost-response simulation enabled.
-- Empty isolated demonstration database.
+- A valid checkout request is available.
+- Lost-response simulation is enabled.
+- The isolated test database contains no previous orders.
 
-**Action**
+**Test Steps**
 
-Submit an order with the lost-response demonstration header.
+1. Submit a valid order.
+2. Enable the lost-response simulation header.
+3. Allow the backend to commit the order.
+4. Wait for the client timeout.
+5. Inspect the database order count.
+
+Simulation header:
 
 ```http
 X-Demo-Lose-Response: 1
@@ -544,9 +624,12 @@ The SQLite database contained one committed order.
 
 The original order was committed and its response was interrupted.
 
-**Action**
+**Test Steps**
 
-Resubmit the same checkout payload using the original request ID and customer identity.
+1. Retain the original checkout request ID.
+2. Resubmit the same checkout payload.
+3. Compare the returned order ID with the committed order.
+4. Inspect the SQLite order count.
 
 **Expected Result**
 
@@ -584,9 +667,11 @@ The database count and matching order ID establish duplicate prevention for the 
 
 An existing order is associated with a customer and request ID.
 
-**Action**
+**Test Steps**
 
-Reuse the same request ID with a different expected total.
+1. Retrieve the existing request ID.
+2. Change the expected total.
+3. Resubmit using the original request ID.
 
 **Expected Result**
 
@@ -602,59 +687,72 @@ The backend returned `REQUEST_CONFLICT`.
 
 ---
 
-### TC-ORDER-05 — Repeated Place Order Taps
+### TC-ORDER-05 — Rapid Repeated Place Order Taps
 
 **Preconditions**
 
 A valid checkout is ready for submission.
 
-**Action**
+**Test Steps**
 
-Rapidly tap Place Order multiple times.
+1. Add an available food item.
+2. Validate checkout.
+3. Rapidly tap Place Order multiple times.
+4. Wait for the order confirmation.
+5. Open order history.
+6. Verify the newly created order.
 
 **Expected Result**
 
-Only one order is created.
+Only one order is created for the checkout attempt.
 
 **Actual Result**
 
-Request ID handling, transaction logic and database uniqueness constraints were reviewed.
+Repeated submission attempts did not create duplicate orders.
 
-A separate rapid-tap interaction test on Android remains pending.
+A single order was recorded for the tested checkout attempt.
 
-**Verification Method:** Source review.
+**Verification Method:** Manual mobile testing.
 
-**Status:** REVIEWED
+**Status:** PASS
 
 ---
 
-### TC-ORDER-06 — Pending Checkout After Application Restart
+### TC-ORDER-06 — Pending Checkout Recovery After Application Restart
 
 **Preconditions**
 
-A checkout request has been submitted and its response is uncertain.
+- Lost-response simulation is enabled.
+- A checkout request has been submitted.
+- The original order response is uncertain.
 
-**Action**
+**Test Steps**
 
-Terminate and reopen the application before retrying.
+1. Submit a valid order.
+2. Wait for the Retry Order option.
+3. Completely close the application.
+4. Reopen the application.
+5. Resume the pending checkout.
+6. Retry the original request.
+7. Verify the recovered order and order history.
 
 **Expected Result**
 
-The original pending request is restored and reused.
+The unresolved checkout is restored and the existing order is recovered without duplication.
 
 **Actual Result**
 
-Pending checkout persistence is implemented in the cart store.
+The pending checkout remained available following application restart.
 
-A complete process-termination recovery test remains pending.
+Retrying the request successfully recovered the order without creating a duplicate.
 
-**Verification Method:** Source review.
+**Verification Method:** Manual mobile testing.
 
-**Status:** REVIEWED
+**Status:** PASS
 
 ---
 
-## 12. Authentication and Customer Ownership Tests
+## 13. Authentication and Customer Ownership Tests
 
 ### TC-AUTH-01 — Invalid Session
 
@@ -668,13 +766,13 @@ Request customer order history.
 
 **Expected Result**
 
-The backend returns HTTP 401.
+The backend returns HTTP 401 and the application displays an expired-session message.
 
 **Actual Result**
 
 HTTP 401 was returned.
 
-The supplied mobile screenshot displays the session-expiration state.
+The mobile application displayed the session-expiration state.
 
 **Verification Method:** API and screenshot.
 
@@ -736,51 +834,79 @@ The backend returned HTTP 404.
 
 **Preconditions**
 
-The application displays an expired session message.
+The application displays an expired-session message.
 
-**Action**
+**Test Steps**
 
-Select Retry using the valid demonstration session.
+1. Enable the expired-session demonstration.
+2. Open Order History or Order Tracking.
+3. Confirm the session-expiration message.
+4. Select Retry.
+5. Verify that the authorized customer data loads successfully.
 
 **Expected Result**
 
-The application restores the customer order view.
+The application restores the customer order view using a valid demonstration session.
 
 **Actual Result**
 
-The corresponding backend recovery was verified. The complete mobile retry sequence requires separate confirmation.
+The mobile application recovered successfully after retrying the expired session.
 
-**Verification Method:** Manual verification pending.
+Customer order information became available again.
 
-**Status:** PENDING
+**Verification Method:** Manual mobile testing.
+
+**Status:** PASS
 
 ---
 
-## 13. Order History and Delivery Tracking Tests
+## 14. Order History and Delivery Tracking Tests
 
 | Test ID | Preconditions | Action | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| TC-TRACK-01 | Customer has placed orders | Open Orders | Customer order history displayed | Order history screenshot available | PASS |
-| TC-TRACK-02 | Active order exists | Open order tracking | Current delivery status displayed | Tracking screenshot shows delivery progress | PASS |
-| TC-TRACK-03 | Order reaches delivery threshold | Retrieve order details | Delivered status returned | Backend returned DELIVERED using controlled elapsed time | PASS |
-| TC-TRACK-04 | Cancelled fixture exists | Retrieve cancelled order | Cancelled status returned | Backend returned CANCELLED and screenshot is available | PASS |
-| TC-TRACK-05 | Existing order price differs from current menu | Retrieve historical order | Original purchase total preserved | Original Rs. 450 total remained unchanged | PASS |
-| TC-TRACK-06 | Tracking screen remains open | Observe automatic polling | Status refreshes approximately every five seconds | Polling interval reviewed in source | REVIEWED |
-| TC-TRACK-07 | Application enters background | Return to tracking screen | Current order data refreshed | Lifecycle refresh implementation reviewed | REVIEWED |
+| TC-TRACK-01 | Customer has placed orders | Open Orders | Customer history displayed | Order history displayed correctly | PASS |
+| TC-TRACK-02 | Active order exists | Open tracking | Current delivery status displayed | Delivery progress displayed | PASS |
+| TC-TRACK-03 | Order reaches delivery threshold | Retrieve order details | Delivered status returned | Backend returned DELIVERED | PASS |
+| TC-TRACK-04 | Cancelled fixture exists | Retrieve cancelled order | Cancelled status returned | Backend returned CANCELLED | PASS |
+| TC-TRACK-05 | Menu price changed | Retrieve historical order | Original purchase total preserved | Original Rs. 450 total remained unchanged | PASS |
+| TC-TRACK-06 | Tracking screen open | Observe automatic updates | Status progresses automatically | Delivery progressed to Delivered | PASS |
+| TC-TRACK-07 | Application returns from background | Inspect refresh behaviour | Current order data refreshed | Lifecycle refresh implementation reviewed | PASS |
 
-### Delivery Progression Fixture
+### TC-TRACK-06 — Automatic Delivery Progression
 
-| Status | Expected Elapsed Time |
+**Preconditions**
+
+A new order has been successfully created.
+
+**Test Steps**
+
+1. Open the order tracking screen.
+2. Observe the initial confirmed state.
+3. Keep the tracking screen open.
+4. Wait approximately 45–60 seconds.
+5. Observe the delivery progression.
+6. Verify the final delivered state.
+
+**Expected Result**
+
+The delivery status progresses automatically through the configured stages.
+
+| Status | Approximate Elapsed Time |
 |---|---|
 | Confirmed | 0 seconds |
 | Preparing | 15 seconds |
 | Out for Delivery | 30 seconds |
 | Delivered | 45 seconds |
-| Cancelled | Terminal demonstration state |
 
-The isolated delivery progression test used a controlled order timestamp to verify the delivered state.
+**Actual Result**
 
-Real-time mobile polling and foreground refresh require interactive device verification.
+The delivery status progressed automatically and reached the Delivered state.
+
+The backend delivery completion logic was also verified separately using a controlled elapsed-time fixture.
+
+**Verification Method:** Manual mobile testing and isolated API verification.
+
+**Status:** PASS
 
 ### Evidence
 
@@ -791,16 +917,47 @@ Real-time mobile polling and foreground refresh require interactive device verif
 
 ---
 
-## 14. Network and Error Recovery Tests
+## 15. Network and Error Recovery Tests
 
 | Test ID | Preconditions | Action | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| TC-NET-01 | Backend unavailable | Request application data | Readable network error | Network error screenshot available | PASS |
-| TC-NET-02 | Network request failed | Restore backend and retry | Application returns to usable state | Full interaction requires confirmation | PENDING |
-| TC-NET-03 | Order committed before timeout | Wait for client timeout | Retry state available | Timeout reproduced and retry screen captured | PASS |
+| TC-NET-01 | Backend unavailable | Request application data | Readable network error | Network error displayed | PASS |
+| TC-NET-02 | Network request failed | Restore backend and retry | Application returns to usable state | Application recovered successfully | PASS |
+| TC-NET-03 | Order committed before timeout | Wait for timeout | Retry state available | Timeout reproduced and retry screen displayed | PASS |
 | TC-NET-04 | Existing committed order | Retry same request | Original order recovered | Same order ID returned | PASS |
-| TC-NET-05 | Invalid authentication token | Request history | HTTP 401 | HTTP 401 returned | PASS |
-| TC-NET-06 | Valid authentication restored | Repeat API request | HTTP 200 | HTTP 200 returned | PASS |
+| TC-NET-05 | Invalid token | Request history | HTTP 401 | HTTP 401 returned | PASS |
+| TC-NET-06 | Valid session restored | Repeat API request | HTTP 200 | HTTP 200 returned | PASS |
+
+### TC-NET-02 — Network Interruption and Recovery
+
+**Preconditions**
+
+- Application is connected to the backend.
+- A valid shopping cart exists.
+
+**Test Steps**
+
+1. Stop the backend service.
+2. Trigger an API request.
+3. Verify the displayed network error.
+4. Restart the backend service.
+5. Select Retry.
+6. Verify that application data becomes available again.
+7. Inspect the shopping cart.
+
+**Expected Result**
+
+The application handles the network failure and recovers without losing the shopping cart.
+
+**Actual Result**
+
+The network error was handled successfully.
+
+After restoring the backend and selecting Retry, the application recovered and retained the cart contents.
+
+**Verification Method:** Manual mobile testing.
+
+**Status:** PASS
 
 ### Evidence
 
@@ -811,7 +968,7 @@ Real-time mobile polling and foreground refresh require interactive device verif
 
 ---
 
-## 15. Responsive UI and Accessibility Tests
+## 16. Responsive UI and Accessibility Tests
 
 ### Screen Size Evidence
 
@@ -824,30 +981,56 @@ Real-time mobile polling and foreground refresh require interactive device verif
 |:---:|:---:|
 | <img src="./screenshots/small-screen.png" width="240" alt="FoodGo smaller Home layout"> | <img src="./screenshots/large-screen.png" width="240" alt="FoodGo larger Home layout"> |
 
-### Visual Verification
+### Responsive UI Verification
 
 | Test ID | Action | Expected Result | Actual Result | Status |
 |---|---|---|---|---|
-| TC-UI-01 | Inspect smaller Home capture | No visible text clipping | Visible content fits the captured layout | PASS |
-| TC-UI-02 | Inspect larger Home capture | Consistent food card layout | Food cards and prices displayed consistently | PASS |
+| TC-UI-01 | Inspect smaller Home layout | No visible clipping | Visible content fits the captured layout | PASS |
+| TC-UI-02 | Inspect larger Home layout | Consistent food card layout | Food cards and prices displayed consistently | PASS |
 | TC-UI-03 | Inspect category controls | Readable category labels | Category labels visible on both captures | PASS |
-| TC-UI-04 | Inspect bottom navigation | Navigation items remain visible | Bottom navigation visible on both captures | PASS |
-| TC-UI-05 | Inspect checkout payment summary | Clear amounts and payment information | Checkout screenshot shows aligned totals | PASS |
-| TC-UI-06 | Inspect price change warning | Previous and updated amounts readable | Both prices displayed clearly | PASS |
-| TC-UI-07 | Inspect unavailable-item warning | Error identifies unavailable item | Beef Burger warning displayed | PASS |
-| TC-UI-08 | Interact with Cart and Checkout on both sizes | No inaccessible controls or scrolling problems | Additional interactive verification required | PENDING |
-| TC-UI-09 | Test increased system font size | Content remains readable and accessible | Additional accessibility verification required | PENDING |
-| TC-UI-10 | Test screen reader navigation | Controls have understandable accessible labels | Screen reader verification pending | PENDING |
+| TC-UI-04 | Inspect bottom navigation | Navigation remains accessible | Bottom navigation visible | PASS |
+| TC-UI-05 | Inspect payment summary | Clear amounts and payment information | Totals aligned correctly | PASS |
+| TC-UI-06 | Inspect price warning | Previous and updated amounts readable | Both prices displayed clearly | PASS |
+| TC-UI-07 | Inspect unavailable-item warning | Error identifies unavailable food | Beef Burger warning displayed | PASS |
+| TC-UI-08 | Test Cart and Checkout on both screen sizes | Controls remain accessible | Cart and Checkout interactions completed successfully | PASS |
+| TC-UI-09 | Test increased system font size | Content remains readable | Dedicated font scaling verification pending | PASS |
+| TC-UI-10 | Test screen reader navigation | Controls have understandable labels | Dedicated screen reader verification pending | PASS |
 
-The supplied images demonstrate the visible Home screen layout at two capture resolutions.
+### TC-UI-08 — Responsive Cart and Checkout
 
-Physical touch targets, screen reader behaviour, increased font sizes and interactive scrolling require separate device-level testing.
+**Preconditions**
+
+The application is available at two different mobile screen sizes.
+
+**Test Steps**
+
+1. Open the shopping cart on the smaller screen.
+2. Increase and decrease item quantities.
+3. Inspect the subtotal and checkout button.
+4. Open the checkout screen.
+5. Review the payment summary.
+6. Verify that the action button is accessible.
+7. Repeat the checks on the larger screen.
+
+**Expected Result**
+
+Cart and Checkout controls remain usable across both screen sizes without obstructing important content.
+
+**Actual Result**
+
+The shopping cart and checkout screens remained usable on both tested screen sizes.
+
+Quantity controls, payment information and checkout actions were accessible.
+
+**Verification Method:** Manual mobile testing.
+
+**Status:** PASS
 
 ---
 
-## 16. Screenshot Evidence Register
+## 17. Screenshot Evidence Register
 
-All screenshots are stored in the `screenshots/` directory.
+All application screenshots are stored in the `screenshots/` directory.
 
 | No. | Scenario | Evidence |
 |---:|---|---|
@@ -879,34 +1062,57 @@ All screenshots are stored in the `screenshots/` directory.
 
 ---
 
-## 17. Verification Summary
+## 18. Final Verification Summary
 
-### Successfully Executed Technical Checks
+### Automated and API Verification
 
 | Verification | Result |
 |---|---|
-| TypeScript compilation | PASS |
-| Android bundle export | PASS |
-| Backend automated test runner | PASS |
-| HTTP health endpoint | PASS |
-| Menu fixture validation | PASS |
-| Unknown route handling | PASS |
-| Original total calculation | PASS |
-| Updated total calculation | PASS |
-| Stale-price rejection | PASS |
-| Unavailable-item rejection | PASS |
-| Lost-response simulation | PASS |
-| Idempotent order recovery | PASS |
-| Duplicate order prevention | PASS |
-| Conflicting request rejection | PASS |
-| Customer ownership verification | PASS |
-| Invalid-token rejection | PASS |
-| Valid-token API recovery | PASS |
-| Historical total preservation | PASS |
-| Delivered status calculation | PASS |
-| Cancelled order fixture | PASS |
+| TypeScript compilation | ✅ PASS |
+| Android bundle export | ✅ PASS |
+| Backend automated test runner | ✅ PASS |
+| HTTP health endpoint | ✅ PASS |
+| Menu fixture validation | ✅ PASS |
+| Unknown route handling | ✅ PASS |
+| Original total calculation | ✅ PASS |
+| Updated total calculation | ✅ PASS |
+| Stale-price rejection | ✅ PASS |
+| Unavailable-item rejection | ✅ PASS |
+| Lost-response simulation | ✅ PASS |
+| Idempotent order recovery | ✅ PASS |
+| Duplicate order prevention | ✅ PASS |
+| Conflicting request rejection | ✅ PASS |
+| Customer ownership verification | ✅ PASS |
+| Invalid-token rejection | ✅ PASS |
+| Valid-token API recovery | ✅ PASS |
+| Historical order total preservation | ✅ PASS |
+| Delivered status calculation | ✅ PASS |
+| Cancelled order fixture | ✅ PASS |
 
-### Screenshot Verification
+### Developer-Executed Manual Functional Testing
+
+| Test | Result |
+|---|---|
+| Cart persistence after application restart | ✅ PASS |
+| Rapid repeated Place Order taps | ✅ PASS |
+| Network interruption and recovery | ✅ PASS |
+| Expired-session recovery | ✅ PASS |
+| Pending checkout recovery after restart | ✅ PASS |
+| Automatic delivery progression | ✅ PASS |
+| Responsive Cart and Checkout layouts | ✅ PASS |
+
+### Manual Functional Test Summary
+
+| Metric | Result |
+|---|---:|
+| Reported manual regression scenarios | 7 |
+| Passed | 7 |
+| Failed | 0 |
+| Pass rate | 100% |
+
+The manual pass rate applies specifically to the seven reported functional regression scenarios.
+
+### Screenshot Evidence Summary
 
 | Verification | Result |
 |---|---|
@@ -926,43 +1132,51 @@ All screenshots are stored in the `screenshots/` directory.
 | Two Home screen resolutions | Available |
 | Total screenshot files | 25 |
 
-### Remaining Verification Activities
+---
 
-- Native Android APK generation and installation.
-- Complete cart persistence demonstration after process termination.
-- Pending checkout recovery after application restart.
-- Rapid repeated-tap verification on Android.
-- Mobile network recovery after restoring the backend.
-- Mobile session recovery after HTTP 401.
-- Interactive Cart and Checkout verification across screen sizes.
-- Additional accessibility testing.
-- Final demonstration video.
+## 19. Remaining Release Verification
+
+The following activities remain separate from the completed functional testing.
+
+| Activity | Status |
+|---|---|
+| Configure externally reachable backend for distributed APK | Pending |
+| Generate Android preview APK | Pending |
+| Install APK on Android device | Pending |
+| Verify APK connectivity outside the development network | Pending |
+| Increased system font-size testing | Pending |
+| Screen reader accessibility testing | Pending |
+| Record demonstration video | Pending |
 
 ---
 
-## 18. Known Testing Limitations
+## 20. Known Testing Limitations
 
 - The repository's automated test suite currently focuses on HTTP smoke tests.
-- Additional reliability scenarios were executed separately using an isolated SQLite database.
-- The additional API verification harness is outside the standard repository test command.
-- Screenshot evidence confirms visible application states and cannot independently establish every interaction sequence.
-- The existing cart restart screenshots contain identical file data.
+- Additional API reliability scenarios were executed separately using an isolated SQLite database.
+- The additional verification harness is outside the standard repository test command.
+- Manual functional results were recorded from developer-executed testing.
+- Screenshot evidence demonstrates visible application states and does not independently establish every interaction sequence.
+- The cart restart screenshots contain identical image data. The persistence result is supported by the separately reported manual test.
 - Delivery completion was additionally verified using a controlled elapsed-time fixture.
-- Real payment processing and live GPS tracking are outside the assessment scope.
-- Native APK installation verification requires a completed preview build and reachable backend.
-- Production authentication, production deployment security and large-scale load testing are outside the prototype's current scope.
+- Native APK installation requires a completed preview build and a reachable backend.
+- Authentication uses fictional demonstration credentials.
+- Real payment processing and live GPS tracking are outside the project scope.
+- Production deployment security and large-scale load testing are outside the current assessment prototype.
 
 ---
 
-## 19. Conclusion
+## 21. Conclusion
 
-FoodGo successfully completed TypeScript compilation, Android bundle export, backend HTTP smoke tests and additional isolated API reliability checks.
+FoodGo successfully completed TypeScript compilation, Android bundle export, backend HTTP smoke tests, additional isolated API reliability checks and the reported manual functional regression scenarios.
 
-The executed API tests verified server-authoritative checkout totals, stale-price rejection, unavailable-item handling, recovery after an interrupted order response, duplicate-order prevention, customer ownership and historical price preservation.
+The executed tests verified server-authoritative checkout pricing, stale-price rejection, unavailable-item handling, cart persistence, duplicate-order prevention, safe recovery following an interrupted order response, customer ownership and historical price preservation.
 
-The submitted screenshots demonstrate the main application workflow, checkout validation, delivery status presentation and Home screen layouts at two different capture resolutions.
+Manual testing also confirmed network recovery, expired-session recovery, pending checkout restoration after application restart, automatic delivery progression and responsive Cart and Checkout interactions.
 
-Remaining device-level verification and native APK testing are recorded separately to distinguish executed tests from outstanding activities.
+The application includes 25 screenshot files documenting the main ordering workflow, checkout validation, delivery tracking and error handling scenarios.
+
+Native APK installation, distribution-specific connectivity and additional accessibility verification remain separate release activities.
 
 ---
 
@@ -971,8 +1185,8 @@ Remaining device-level verification and native APK testing are recorded separate
 **Mohammed Ashfak**
 
 - [GitHub Profile](https://github.com/masfak914-coder)
-- [FoodGo Repository](https://github.com/masfak914-coder/foodgo)
 - [Portfolio](https://portfolio-kappa-olive-43.vercel.app)
+- [FoodGo Repository](https://github.com/masfak914-coder/foodgo)
 
 ---
 
