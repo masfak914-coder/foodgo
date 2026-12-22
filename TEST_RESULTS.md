@@ -13,7 +13,7 @@
 | Backend | Node.js and Express |
 | Database | SQLite |
 | Primary Target Platform | Android |
-| Verification Date | 23 December 2026 |
+| Verification Date | 22 December 2026 |
 
 ---
 
@@ -516,6 +516,66 @@ Pricing and lost-response demonstrations should also capture backend fixture val
 
 | Verification Area | Result |
 |---|---|
+| Dependency Installation | PASS |
+| TypeScript Validation | PASS |
+| Android Bundle Export | PASS |
+| Backend HTTP Smoke Tests | PASS |
+| Original Checkout Pricing | PASS |
+| Updated Checkout Pricing | PASS |
+| Stale-Price Rejection | PASS |
+| Unavailable-Item Rejection | PASS |
+| Lost-Response Backend Simulation | PASS |
+| Duplicate Order Prevention | PASS |
+| Customer Ownership Verification | PASS |
+| Invalid and Valid Token Responses | PASS |
+| Cancelled-Order Fixture | PASS |
+| Native APK Installation | PENDING |
+| Native Cart Persistence | PENDING |
+| Mobile Checkout Recovery | PENDING |
+| Delivery Timeline UI | PENDING |
+| Two Screen-Size Verification | PENDING |
+| Accessibility Verification | PENDING |
+
+### Verification Scope
+
+The executed checks establish that the reviewed project installs successfully, passes TypeScript verification, exports an Android JavaScript bundle and supports the tested backend business rules.
+
+Direct API checks verified authoritative pricing, unavailable-item rejection, customer ownership and duplicate-order recovery using an isolated SQLite database.
+
+The remaining native-device scenarios require execution and supporting evidence before they can be classified as passed.
+
+---
+
+## 18. Known Testing Limitations
+
+- The repository's automated tests primarily cover HTTP smoke testing.
+- Additional checkout and reliability scenarios were executed separately.
+- Android bundle export does not verify native APK installation.
+- Native AsyncStorage persistence requires device-level verification.
+- Actual mobile recovery following process termination requires device-level testing.
+- Responsive layout verification requires at least two Android screen sizes.
+- Accessibility behavior requires manual device inspection.
+- Network and device-storage failure handling should be verified under realistic conditions.
+
+---
+
+## 19. Conclusion
+
+FoodGo implements the primary food ordering workflow, including persistent cart management, server-authoritative pricing, checkout validation, duplicate-order prevention and simulated delivery tracking.
+
+The executed backend verification confirms the required Rs. 450 and Rs. 490 pricing scenarios, unavailable-item rejection and recovery of an order after a lost response without creating a duplicate.
+
+Native Android verification and supporting evidence are tracked separately to maintain an accurate distinction between implemented functionality and demonstrated behavior.
+
+---
+
+**Project:** FoodGo
+
+**Assessment:** APP-04 — Food Ordering and Delivery Status
+
+**Developer:** Mohammed Ashfak
+
+**Repository:** [FoodGo on GitHub](https://github.com/masfak914-coder/foodgo)
 | Dependency Installation | PASS |
 | TypeScript Validation | PASS |
 | Android Bundle Export | PASS |
