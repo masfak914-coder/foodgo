@@ -5,29 +5,40 @@
 ![React Native](https://img.shields.io/badge/React_Native-0.88.2-61DAFB?style=for-the-badge&logo=react&logoColor=white)
 ![Expo](https://img.shields.io/badge/Expo-SDK_58-000020?style=for-the-badge&logo=expo&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-24_LTS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express.js-5.3.0-000000?style=for-the-badge&logo=express&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 
 ## Project Overview
 
-FoodGo is a cross-platform food ordering and delivery tracking application developed using React Native, Expo, TypeScript, Node.js, Express and SQLite.
+FoodGo is a mobile food ordering and delivery tracking application developed using React Native, Expo, TypeScript, Node.js, Express and SQLite.
 
-The application enables customers to browse restaurant menus, manage a persistent shopping cart, review server-calculated prices, place orders and track simulated delivery progress.
+Customers can browse a restaurant menu, view food details, manage a persistent shopping cart, review updated prices, place mock orders and track simulated delivery progress.
 
-The project focuses on reliable order processing, server-side validation, persistent application state and recovery from network interruptions.
+The application focuses on reliable checkout processing, server-authoritative pricing, duplicate-order prevention and recovery from interrupted network requests.
 
 FoodGo was developed for the APP-04 Mobile Application Development Assessment.
 
-All menu items, customer identities and delivery activities are fictional. The application does not collect payment credentials or process real financial transactions.
+All customer identities, menu items and delivery activities are fictional. The application does not collect payment credentials or process real financial transactions.
+
+---
+
+## Submission Resources
+
+| Resource | Access |
+|---|---|
+| Source Code | [GitHub Repository](https://github.com/masfak914-coder/foodgo) |
+| Test Results | [TEST_RESULTS.md](./TEST_RESULTS.md) |
+| Application Screenshots | [Screenshots](./screenshots/) |
+| Android APK | Pending upload |
+| Demonstration Video | Pending upload |
 
 ---
 
 ## Table of Contents
 
-- [Key Features](#key-features)
 - [Application Preview](#application-preview)
-- [Submission Resources](#submission-resources)
+- [Key Features](#key-features)
 - [Technology Stack](#technology-stack)
 - [System Architecture](#system-architecture)
 - [Application Navigation](#application-navigation)
@@ -42,10 +53,45 @@ All menu items, customer identities and delivery activities are fictional. The a
 - [Checkout and Order Reliability](#checkout-and-order-reliability)
 - [Delivery Status Tracking](#delivery-status-tracking)
 - [Demo Data and Testing Scenarios](#demo-data-and-testing-scenarios)
+- [Responsive UI](#responsive-ui)
 - [Testing and Verification](#testing-and-verification)
 - [Assumptions and Limitations](#assumptions-and-limitations)
 - [AI and Development Tools Disclosure](#ai-and-development-tools-disclosure)
 - [Developer](#developer)
+
+---
+
+## Application Preview
+
+### Menu and Shopping Cart
+
+| Home | Food Details | Shopping Cart |
+|:---:|:---:|:---:|
+| <img src="./screenshots/home.jpeg" width="220" alt="FoodGo home screen"> | <img src="./screenshots/food-details.jpeg" width="220" alt="Food details"> | <img src="./screenshots/cart.jpeg" width="220" alt="Shopping cart"> |
+
+### Checkout and Delivery
+
+| Checkout | Order Confirmation | Delivery Tracking |
+|:---:|:---:|:---:|
+| <img src="./screenshots/checkout.jpeg" width="220" alt="Checkout review"> | <img src="./screenshots/confirmation.jpeg" width="220" alt="Order confirmation"> | <img src="./screenshots/tracking.jpeg" width="220" alt="Delivery tracking"> |
+
+### Checkout Price Validation
+
+| Original Total | Price Change | Updated Price Accepted |
+|:---:|:---:|:---:|
+| <img src="./screenshots/original-total.jpeg" width="220" alt="Original checkout total of Rs. 450"> | <img src="./screenshots/price-change.jpeg" width="220" alt="Price change from Rs. 450 to Rs. 490"> | <img src="./screenshots/updated-total.jpeg" width="220" alt="Updated checkout price accepted"> |
+
+### Error Handling and Recovery
+
+| Unavailable Item | Lost Response | Recovered Order |
+|:---:|:---:|:---:|
+| <img src="./screenshots/unavailable.jpeg" width="220" alt="Unavailable food warning"> | <img src="./screenshots/retry.jpeg" width="220" alt="Retry order after an uncertain response"> | <img src="./screenshots/order-recovered.jpeg" width="220" alt="Recovered order confirmation"> |
+
+### Order History and Status
+
+| Order History | Delivered Order | Cancelled Order |
+|:---:|:---:|:---:|
+| <img src="./screenshots/history.jpeg" width="220" alt="Customer order history"> | <img src="./screenshots/delivered.jpeg" width="220" alt="Delivered order"> | <img src="./screenshots/cancelled.jpeg" width="220" alt="Cancelled order"> |
 
 ---
 
@@ -56,9 +102,9 @@ All menu items, customer identities and delivery activities are fictional. The a
 - Dynamic menu retrieval from a REST API.
 - Food category filtering.
 - Individual food detail screens.
-- Food images and fallback handling.
-- Current food availability indicators.
-- Disabled ordering for unavailable items.
+- Food images with fallback handling.
+- Food availability indicators.
+- Disabled ordering for sold-out items.
 - Pull-to-refresh functionality.
 - Loading, empty and error states.
 
@@ -68,38 +114,37 @@ All menu items, customer identities and delivery activities are fictional. The a
 - Increase and decrease item quantities.
 - Remove individual cart items.
 - Merge repeated items into a single cart line.
-- Automatic subtotal calculation.
-- Positive integer quantity validation.
-- Empty cart handling.
-- Persistent cart storage using AsyncStorage.
-- Protection against cart modifications during unresolved checkout attempts.
+- Calculate draft subtotals and delivery fees.
+- Validate positive integer quantities.
+- Handle an empty cart.
+- Persist the cart using AsyncStorage.
+- Protect cart contents during unresolved checkout attempts.
 
 ### Checkout
 
-- Backend-authoritative checkout validation.
-- Server-calculated item prices.
-- Delivery fee and final total calculation.
-- Previous and updated price comparison.
-- Explicit customer acceptance of price changes.
-- Unavailable-item rejection.
-- Checkout loading and error states.
+- Validate cart contents against the backend.
+- Retrieve current server prices and availability.
+- Calculate the subtotal, delivery fee and final total.
+- Display previous and updated totals.
+- Require explicit acceptance of changed prices.
+- Prevent ordering unavailable items.
+- Display loading and error states.
 
 ### Order Processing
 
-- Unique checkout request IDs.
-- Persistent pending checkout requests.
-- Duplicate submission prevention.
-- Transactional SQLite order creation.
-- Safe retry after network interruptions.
-- Recovery from lost order responses.
-- Order confirmation with a unique order reference.
-- Cart clearing after receiving a confirmed order response.
+- Generate a unique checkout request ID.
+- Persist pending checkout requests.
+- Prevent duplicate order creation.
+- Save orders using SQLite transactions.
+- Recover orders after interrupted responses.
+- Display a unique order reference.
+- Clear the cart after a verified order response.
 
 ### Delivery Tracking
 
 - Simulated delivery status progression.
 - Order status timeline.
-- Automatic order status polling.
+- Automatic status polling.
 - Manual refresh and retry.
 - Refresh when returning to the application.
 - Customer-specific order history.
@@ -108,55 +153,17 @@ All menu items, customer identities and delivery activities are fictional. The a
 
 ### Reliability and Error Handling
 
-- Network failure recovery.
+- Network interruption handling.
 - HTTP 401 session recovery demonstration.
 - Server-side quantity and availability validation.
-- Idempotent order creation.
+- Idempotent order submission.
 - Customer order ownership verification.
-- Persistent checkout recovery.
+- Persistent pending checkout recovery.
 - User-friendly error messages.
 
 ---
 
-## Application Preview
-
-The following screenshots illustrate the main application workflow and failure recovery scenarios.
-
-### Menu and Shopping
-
-| Home | Food Details | Shopping Cart |
-|:---:|:---:|:---:|
-| <img src="./screenshots/home.jpeg" width="220" alt="FoodGo home screen"> | <img src="./screenshots/food-details.jpeg" width="220" alt="Food details screen"> | <img src="./screenshots/cart.jpeg" width="220" alt="Shopping cart screen"> |
-
-### Checkout and Delivery
-
-| Checkout | Order Confirmation | Delivery Tracking |
-|:---:|:---:|:---:|
-| <img src="./screenshots/checkout.jpeg" width="220" alt="Checkout review"> | <img src="./screenshots/confirmation.jpeg" width="220" alt="Order confirmation"> | <img src="./screenshots/tracking.jpeg" width="220" alt="Delivery tracking"> |
-
-### Order History and Failure Recovery
-
-| Order History | Price Change | Safe Retry |
-|:---:|:---:|:---:|
-| <img src="./screenshots/history.jpeg" width="220" alt="Order history"> | <img src="./screenshots/price-change.jpeg" width="220" alt="Price change confirmation"> | <img src="./screenshots/retry.jpeg" width="220" alt="Lost response recovery"> |
-
----
-
-## Submission Resources
-
-| Resource | Link |
-|---|---|
-| Source Code | [GitHub Repository](https://github.com/masfak914-coder/foodgo) |
-| Android APK | [Download APK](YOUR_APK_DOWNLOAD_LINK) |
-| Video Demonstration | [Watch Demonstration](YOUR_DEMO_VIDEO_LINK) |
-| Test Results | [View Test Results](./TEST_RESULTS.md) |
-| Application Screenshots | [View Screenshots](./screenshots/) |
-
----
-
 ## Technology Stack
-
-The following package versions are resolved from the project's dependency lockfiles.
 
 | Category | Technology | Version |
 |---|---|---|
@@ -168,7 +175,7 @@ The following package versions are resolved from the project's dependency lockfi
 | State Management | Zustand | 5.1.0 |
 | Local Storage | AsyncStorage | 2.2.0 |
 | HTTP Client | Axios | 1.22.0 |
-| Backend Runtime | Node.js | 24 LTS recommended |
+| Backend Runtime | Node.js | 24 recommended |
 | Backend Framework | Express.js | 5.3.0 |
 | Database | SQLite | Built-in node:sqlite |
 | Request ID Generation | Expo Crypto | Expo-compatible |
@@ -176,25 +183,27 @@ The following package versions are resolved from the project's dependency lockfi
 | Android Build | Expo Application Services | EAS Build |
 | Version Control | Git and GitHub | — |
 
+Dependency versions are recorded in the mobile and backend package lockfiles.
+
 ### Development Environment
 
-- Visual Studio Code
 - macOS
+- Visual Studio Code
 - Node.js and npm
-- Android Studio
 - Expo Go
-- GitHub
+- Android Studio
+- Git and GitHub
 
 ---
 
 ## System Architecture
 
-FoodGo follows a client-server architecture with separate responsibilities for presentation, application state, API communication, business validation and database persistence.
+FoodGo uses a client-server architecture. The mobile application manages user interactions and local state. The Express backend validates checkout requests, calculates authoritative totals and manages persistent order data.
 
 ```mermaid
 flowchart TD
-    A[React Native Application] --> B[Expo Router Screens]
-    B --> C[Zustand State Management]
+    A[React Native and Expo] --> B[Expo Router Screens]
+    B --> C[Zustand Stores]
     C --> D[AsyncStorage]
     B --> E[Axios API Services]
     C --> E
@@ -213,13 +222,13 @@ flowchart TD
 |---|---|
 | Presentation | Screens, user interactions and visual feedback |
 | Navigation | Screen transitions and dynamic routes |
-| State Management | Cart, menu and pending checkout state |
-| Local Persistence | Cart recovery and saved checkout references |
-| API Services | HTTP requests and response handling |
-| Backend | Business rules, validation and order processing |
+| State Management | Menu, cart and pending checkout state |
+| Local Persistence | Cart recovery and checkout references |
+| API Services | HTTP communication and response handling |
+| Backend | Validation, pricing and order processing |
 | Database | Persistent orders, order lines and status events |
 
-The backend is the authoritative source for current food prices, availability, delivery fees, order totals and delivery statuses.
+The backend determines current prices, item availability, delivery fees, order totals and delivery statuses.
 
 ---
 
@@ -231,8 +240,8 @@ flowchart TD
     A --> C[Shopping Cart]
     B --> C
     C --> D[Checkout Review]
-    D --> E{Validation}
-    E -->|Price Changed| F[Accept Updated Price]
+    D --> E{Server Validation}
+    E -->|Price changed| F[Accept Updated Price]
     F --> G[Place Order]
     E -->|Valid| G
     E -->|Unavailable| C
@@ -245,9 +254,9 @@ flowchart TD
     L --> K
 ```
 
-The application provides bottom navigation between Home, Cart and Orders.
+Bottom navigation provides access to Home, Cart and Orders.
 
-Additional screens support food details, checkout review, order confirmation and individual order tracking.
+Additional routes support food details, checkout review, order confirmation and individual delivery tracking.
 
 ---
 
@@ -266,41 +275,29 @@ foodgo/
 │   └── orders/
 │       ├── index.tsx
 │       └── [id].tsx
-│
 ├── backend/
 │   ├── database.js
 │   ├── demo.js
 │   ├── menu.json
 │   ├── server.js
 │   ├── server.test.js
+│   ├── test.js
 │   ├── tracking.js
 │   ├── package.json
 │   └── package-lock.json
-│
 ├── components/
-│   ├── BottomNav.tsx
-│   ├── FoodCard.tsx
-│   └── FoodImage.tsx
-│
 ├── data/
-│   └── menu.ts
-│
 ├── hooks/
 │   └── useOrderQuery.ts
-│
 ├── services/
 │   ├── api.ts
 │   ├── checkoutApi.ts
 │   └── orderApi.ts
-│
 ├── store/
 │   ├── cartStore.ts
 │   └── menuStore.ts
-│
 ├── types/
-│   ├── menu.ts
-│   └── order.ts
-│
+├── screenshots/
 ├── .env.example
 ├── .gitignore
 ├── app.json
@@ -312,28 +309,28 @@ foodgo/
 └── TEST_RESULTS.md
 ```
 
-### Main Components
+### Main Application Files
 
 | File | Purpose |
 |---|---|
 | `app/_layout.tsx` | Root navigation and cart hydration |
-| `app/index.tsx` | Menu browsing |
+| `app/index.tsx` | Menu browsing and category filtering |
 | `app/food/[id].tsx` | Individual food details |
 | `app/cart.tsx` | Shopping cart management |
-| `app/checkout.tsx` | Checkout validation and order submission |
+| `app/checkout.tsx` | Checkout validation and submission |
 | `app/confirmation.tsx` | Successful order confirmation |
 | `app/orders/index.tsx` | Customer order history |
 | `app/orders/[id].tsx` | Delivery tracking |
-| `store/cartStore.ts` | Persistent cart and checkout state |
-| `store/menuStore.ts` | Menu state and loading |
+| `store/cartStore.ts` | Persistent cart and pending checkout state |
+| `store/menuStore.ts` | Menu loading and state management |
 | `services/api.ts` | Axios configuration |
 | `services/checkoutApi.ts` | Checkout API integration |
-| `services/orderApi.ts` | Order history and tracking API |
+| `services/orderApi.ts` | Order history and tracking requests |
 | `hooks/useOrderQuery.ts` | Refresh, polling and request lifecycle |
-| `backend/server.js` | Express API and checkout business logic |
-| `backend/database.js` | SQLite initialization and schema |
-| `backend/tracking.js` | Delivery status progression |
-| `backend/demo.js` | Demo fixture management |
+| `backend/server.js` | Express routes and checkout business rules |
+| `backend/database.js` | SQLite schema and initialization |
+| `backend/tracking.js` | Simulated delivery progression |
+| `backend/demo.js` | Demonstration data management |
 
 ---
 
@@ -341,55 +338,50 @@ foodgo/
 
 ### Prerequisites
 
-Install the following tools before running the project.
-
-- Node.js 24 LTS recommended
+- Node.js 24 recommended
 - npm
 - Git
-- Visual Studio Code or another code editor
-- Android Studio emulator or a compatible Android device
-- Expo Go compatible with the project's Expo SDK
+- A compatible Android device or Android Studio emulator
+- Expo Go compatible with Expo SDK 58
 
-The backend uses the built-in `node:sqlite` module. A separate SQLite server installation is unnecessary.
+The backend uses the built-in `node:sqlite` module. A separate SQLite server is unnecessary.
 
-### Step 1 — Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/masfak914-coder/foodgo.git
-```
-
-```bash
 cd foodgo
 ```
 
-### Step 2 — Start the backend
+### 2. Install and Start the Backend
 
-Open the first terminal.
+Open the first terminal in the project root.
 
 ```bash
 cd backend
-```
-
-```bash
 npm ci
-```
-
-```bash
 npm start
 ```
 
-The backend starts on port `3000` by default.
+The backend listens on port `3000` by default.
 
-Keep this terminal running while using the application.
+Keep this terminal running while using FoodGo.
 
-### Step 3 — Verify the backend
+### 3. Verify the Backend
 
-Open the following URLs in a browser.
+Open the following endpoints from the development computer.
 
-| Endpoint | Expected result |
+| Endpoint | Expected Response |
 |---|---|
-| http://localhost:3000/health | API health response |
-| http://localhost:3000/menu | Four seeded menu items |
+| `http://localhost:3000/health` | API health response |
+| `http://localhost:3000/menu` | Four menu items |
+
+Alternatively, run the following commands.
+
+```bash
+curl http://localhost:3000/health
+curl http://localhost:3000/menu
+```
 
 Expected health response:
 
@@ -399,9 +391,9 @@ Expected health response:
 }
 ```
 
-The root URL `/` intentionally returns HTTP 404 because the backend provides REST API endpoints.
+The root URL `/` returns HTTP 404 because the backend exposes specific REST API endpoints.
 
-### Step 4 — Install mobile dependencies
+### 4. Install Mobile Dependencies
 
 Open a second terminal in the project root.
 
@@ -409,7 +401,7 @@ Open a second terminal in the project root.
 npm ci
 ```
 
-### Step 5 — Configure environment variables
+### 5. Configure Environment Variables
 
 Create a root-level `.env` file using `.env.example` as a template.
 
@@ -419,23 +411,26 @@ On macOS or Linux:
 cp -n .env.example .env
 ```
 
-Configure the API address according to the testing environment described below.
+Configure the API address for the selected testing environment.
 
-### Step 6 — Start Expo
+### 6. Start the Mobile Application
 
 ```bash
 npx expo start --clear
 ```
 
-- Press `a` to launch the Android emulator.
-- Press `i` to launch the iOS simulator on macOS.
+- Press `a` to open the Android application on a running emulator.
 - Scan the QR code using a compatible Expo Go client on a physical device.
+
+The backend must remain running and reachable from the testing device.
 
 ---
 
 ## Environment Configuration
 
 ### Android Studio Emulator
+
+Create or update the root `.env` file.
 
 ```dotenv
 EXPO_PUBLIC_API_URL=http://10.0.2.2:3000
@@ -455,6 +450,8 @@ On macOS:
 ipconfig getifaddr en0
 ```
 
+If Wi-Fi uses another interface, obtain the current address from Network Settings.
+
 On Windows:
 
 ```bash
@@ -469,9 +466,9 @@ EXPO_PUBLIC_DEMO_401=0
 EXPO_PUBLIC_DEMO_LOST_RESPONSE=0
 ```
 
-The IP address above is an example. Replace it with the actual backend host address.
+The address above is an example. Replace it with the actual backend host address.
 
-Verify connectivity from the phone's browser using:
+Verify connectivity from the phone's browser.
 
 ```text
 http://HOST_LAN_IP:3000/health
@@ -479,95 +476,99 @@ http://HOST_LAN_IP:3000/health
 
 Restart Expo after changing environment variables.
 
+```bash
+npx expo start --clear
+```
+
 ### API Address Reference
 
 | Environment | API Base URL |
 |---|---|
 | Android Studio Emulator | `http://10.0.2.2:3000` |
 | iOS Simulator | `http://localhost:3000` |
-| Web Browser on Host | `http://localhost:3000` |
+| Browser on Development Computer | `http://localhost:3000` |
 | Physical Android Device | `http://HOST_LAN_IP:3000` |
+| Distributed Preview APK | A backend URL reachable by the reviewer |
 
 ### Environment Variables
 
-| Variable | Purpose | Default |
+| Variable | Purpose | Normal Value |
 |---|---|---|
-| `EXPO_PUBLIC_API_URL` | Backend API address | Platform-dependent |
+| `EXPO_PUBLIC_API_URL` | Backend API address | Environment-dependent |
 | `EXPO_PUBLIC_DEMO_401` | Simulate an expired order session | `0` |
 | `EXPO_PUBLIC_DEMO_LOST_RESPONSE` | Simulate a lost order response | `0` |
 | `PORT` | Backend listening port | `3000` |
 | `FOODGO_DB` | SQLite database location | `backend/foodgo.db` |
 
-The `EXPO_PUBLIC_` variables are included in the application bundle. Never place private credentials or sensitive information in these variables.
+The `EXPO_PUBLIC_` variables are embedded in the mobile application bundle. Private credentials and sensitive information must not be stored in these variables.
+
+Keep the local `.env` file outside version control.
 
 ---
 
 ## Android APK Build and Installation
 
-FoodGo includes an EAS Build configuration for generating an Android APK.
+FoodGo includes an EAS preview build profile for generating an Android APK.
 
-### Configure the API URL
+### Configure the Backend Address
 
-Before building, ensure that `build.preview.env.EXPO_PUBLIC_API_URL` in `eas.json` contains a reachable API URL.
+Before building, replace the placeholder in `eas.json` at the following configuration path.
 
-Replace the existing placeholder value with the appropriate backend address.
+```text
+build.preview.env.EXPO_PUBLIC_API_URL
+```
 
-Example emulator build configuration:
+Use a backend address that the intended reviewer can reach.
+
+For example, an externally accessible demonstration backend would use its deployed HTTPS address.
+
+Keep the demonstration failure flags disabled for normal operation.
 
 ```json
 {
-  "cli": {
-    "appVersionSource": "local"
-  },
-  "build": {
-    "preview": {
-      "distribution": "internal",
-      "android": {
-        "buildType": "apk"
-      },
-      "env": {
-        "EXPO_PUBLIC_API_URL": "http://10.0.2.2:3000",
-        "EXPO_PUBLIC_DEMO_401": "0",
-        "EXPO_PUBLIC_DEMO_LOST_RESPONSE": "0"
-      }
-    }
-  }
+  "EXPO_PUBLIC_DEMO_401": "0",
+  "EXPO_PUBLIC_DEMO_LOST_RESPONSE": "0"
 }
 ```
 
-For a physical Android device, replace the emulator address with a reachable backend address.
+The Android emulator address `10.0.2.2` is intended for local emulator testing.
+
+A physical device outside the development network requires an appropriately accessible backend.
 
 ### Build the APK
 
-Log in to Expo:
+Sign in to Expo using an account with access to the configured EAS project.
 
 ```bash
 npx eas-cli@latest login
 ```
 
-Generate the Android APK:
+Generate the Android preview APK.
 
 ```bash
 npx eas-cli@latest build --platform android --profile preview
 ```
 
-An Expo account with access to the linked EAS project is required. Developers using a separate Expo account may need to link their local copy to their own EAS project.
+Developers using a separate Expo account may need to associate their local copy with their own EAS project.
 
 ### Install the APK
 
 1. Download the APK from the completed EAS build.
-2. Transfer the APK to an Android device or emulator.
-3. Allow installation from the selected source if prompted.
+2. Transfer the APK to the Android device.
+3. Allow installation from the selected trusted source if prompted.
 4. Install and open FoodGo.
-5. Ensure the configured backend is running and reachable.
+5. Verify that the configured backend is reachable.
+6. Complete a test order and open its delivery timeline.
 
-Alternatively, install using Android Debug Bridge:
+Alternatively, install using Android Debug Bridge.
 
 ```bash
 adb install -r FoodGo.apk
 ```
 
-The API address is embedded during the build. Changing the backend address requires rebuilding the APK or launching the source project with a different development configuration.
+The API address is embedded during the build. Changing this address requires a new build or a different development configuration.
+
+The APK download link will be added after native build and installation verification.
 
 ---
 
@@ -577,11 +578,9 @@ FoodGo uses Zustand for application state and AsyncStorage for persistent cart s
 
 ### Persisted State
 
-The following values are stored locally:
-
 - Shopping cart items
-- Selected item quantities
-- Original draft prices
+- Selected quantities
+- Draft item prices
 - Pending checkout request
 - Last confirmed order ID
 
@@ -593,18 +592,23 @@ foodgo-cart
 
 ### Cart Hydration
 
-The root layout restores the persisted cart before rendering the main application screens.
+The root layout restores persisted cart state during application startup.
 
-This allows customers to resume shopping after reopening the application.
+The persistence layer allows users to resume shopping and recover unresolved checkout attempts after reopening the application.
 
 ### Cache Strategy
 
-- Menu data is retrieved from the backend and stored in memory.
-- Cart items retain their original draft prices until checkout review.
-- Current item availability and prices are validated by the backend.
-- Order history is retrieved from the backend.
-- Order details are refreshed through polling and application lifecycle events.
-- Pending checkout information is retained for safe recovery after an uncertain response.
+| Data | Storage Strategy |
+|---|---|
+| Menu | Retrieved from the backend and held in memory |
+| Shopping Cart | Zustand and AsyncStorage |
+| Draft Prices | Retained with the cart until checkout validation |
+| Pending Checkout | Persisted locally for safe retry |
+| Order History | Retrieved from the backend |
+| Delivery Status | Refreshed through polling and lifecycle events |
+| Historical Order Prices | Stored independently in SQLite |
+
+The backend revalidates current prices and availability before creating a new order.
 
 ---
 
@@ -612,9 +616,9 @@ This allows customers to resume shopping after reopening the application.
 
 FoodGo uses SQLite for persistent order storage.
 
-The database is initialized automatically when the backend starts.
+The database schema is initialized automatically when the backend starts.
 
-Default location:
+Default database location:
 
 ```text
 backend/foodgo.db
@@ -625,7 +629,7 @@ backend/foodgo.db
 | Table | Responsibility |
 |---|---|
 | `orders` | Order identity, customer ownership, request ID, totals and current status |
-| `order_lines` | Purchased item details, quantities and original unit prices |
+| `order_lines` | Purchased items, quantities and original unit prices |
 | `status_events` | Delivery status changes and timestamps |
 
 ### Database Relationships
@@ -664,33 +668,33 @@ erDiagram
 
 ### Data Integrity
 
-The database enforces a unique customer and request ID combination.
+SQLite enforces a unique customer and request ID combination.
 
 ```sql
 UNIQUE(customer_id, request_id)
 ```
 
-This constraint supports duplicate-order prevention.
+Order creation uses a database transaction to save order information, order lines and initial status consistently.
 
-Order creation uses a SQLite transaction to ensure that order information and associated order lines are saved consistently.
-
-Historical order prices are stored independently from the current menu fixture.
+Historical order prices remain independent of later changes to the menu fixture.
 
 ---
 
 ## REST API Documentation
 
-Base URL:
+Local base URL:
 
 ```text
 http://localhost:3000
 ```
 
+### Available Endpoints
+
 | Method | Endpoint | Authentication | Description |
 |---|---|---|---|
 | GET | `/health` | No | Check API health |
 | GET | `/menu` | No | Retrieve menu items |
-| POST | `/checkout/validate` | Yes | Validate cart prices and availability |
+| POST | `/checkout/validate` | Yes | Validate current prices and availability |
 | POST | `/orders` | Yes | Create or recover an order |
 | GET | `/me/orders` | Yes | Retrieve customer order history |
 | GET | `/orders/:id` | Yes | Retrieve individual order details |
@@ -719,7 +723,7 @@ curl -X POST http://localhost:3000/checkout/validate \
   }'
 ```
 
-Expected response using the original menu fixture:
+Expected checkout values with the original menu fixture:
 
 ```json
 {
@@ -741,7 +745,7 @@ Expected response using the original menu fixture:
 
 ### Create an Order
 
-Run this example against disposable demonstration data.
+Run the following example against disposable demonstration data.
 
 ```bash
 curl -X POST http://localhost:3000/orders \
@@ -760,9 +764,9 @@ curl -X POST http://localhost:3000/orders \
   }'
 ```
 
-Repeating the same request with the same customer, request ID and payload returns the original order.
+Repeating an equivalent request with the same customer and request ID returns the original order.
 
-Use a new UUID for each genuinely new checkout attempt.
+Generate a new UUID for each genuinely new checkout attempt.
 
 ### Retrieve Order History
 
@@ -796,23 +800,23 @@ curl http://localhost:3000/orders/ORDER_ID \
 
 ## Demo Credentials
 
-FoodGo uses fixed fictional bearer tokens for assessment purposes.
+FoodGo uses fixed fictional bearer tokens for demonstration purposes.
 
 | Customer | Token | Purpose |
 |---|---|---|
 | Primary Customer | `demo-token` | Main ordering workflow |
 | Secondary Customer | `second-token` | Customer ownership verification |
-| Expired Session | `expired-demo-token` | HTTP 401 recovery testing |
+| Expired Session | `expired-demo-token` | HTTP 401 recovery demonstration |
 
-Authentication header:
+Example authentication header:
 
 ```http
 Authorization: Bearer demo-token
 ```
 
-Each customer can access only their own orders through the order endpoints.
+Order endpoints restrict access to the corresponding customer.
 
-These demonstration credentials are intended exclusively for local assessment testing.
+These fixed tokens are intended for assessment testing and do not provide production authentication.
 
 ---
 
@@ -822,32 +826,45 @@ These demonstration credentials are intended exclusively for local assessment te
 
 The mobile application maintains draft prices while customers manage their carts.
 
-During checkout, the backend retrieves current menu prices and recalculates:
+During checkout, the backend retrieves the current menu and recalculates:
 
 - Individual item prices
+- Item availability
 - Line totals
 - Subtotal
 - Delivery fee
 - Final order total
 
-If a price changes, the application displays the previous and updated values and requests explicit customer acceptance.
+If a price changes, FoodGo displays the previous and updated totals and requires explicit acceptance before continuing.
+
+### Price Change Example
+
+| Description | Original | Updated |
+|---|---:|---:|
+| Chicken Burger Unit Price | Rs. 200 | Rs. 220 |
+| Quantity | 2 | 2 |
+| Subtotal | Rs. 400 | Rs. 440 |
+| Delivery Fee | Rs. 50 | Rs. 50 |
+| **Final Total** | **Rs. 450** | **Rs. 490** |
+
+The backend also checks prices during order creation to prevent stale checkout submissions.
 
 ### Duplicate Order Prevention
 
-FoodGo uses an idempotent checkout workflow.
+FoodGo implements an idempotent checkout workflow.
 
 1. The customer validates the cart.
 2. The customer accepts any changed prices.
 3. The application generates a unique request ID.
-4. The pending request is persisted before submission.
-5. The backend checks for an existing order using the customer and request ID.
-6. A new order is created inside a database transaction when no matching order exists.
-7. An equivalent retry returns the original order.
-8. A conflicting payload using the same request ID is rejected.
+4. The application persists the pending checkout request.
+5. The backend checks for an existing order associated with the customer and request ID.
+6. A new order is created inside a SQLite transaction when no matching order exists.
+7. An equivalent retry returns the existing order.
+8. Reusing the same request ID with different checkout data returns a conflict.
 
 ### Lost-Response Recovery
 
-The backend supports a controlled failure scenario in which the order is successfully committed before the HTTP response is interrupted.
+The backend supports a controlled failure scenario in which an order is committed before the client receives a response.
 
 ```mermaid
 sequenceDiagram
@@ -857,22 +874,26 @@ sequenceDiagram
     participant D as SQLite Database
 
     C->>A: Place Order
-    A->>A: Persist checkout request ID
-    A->>S: Submit order
+    A->>A: Persist pending request
+    A->>S: Submit checkout request
     S->>D: Create order transaction
     D-->>S: Commit successful
-    S--xA: Response lost
-    A-->>C: Display retry option
+    S--xA: Response withheld
+    A-->>C: Display Retry Order
     C->>A: Retry Order
     A->>S: Resubmit same request ID
-    S->>D: Find existing order
+    S->>D: Retrieve existing order
     D-->>S: Return original order
     S-->>A: Return confirmed receipt
     A->>A: Save reference and clear cart
     A-->>C: Order confirmed
 ```
 
-This workflow prevents duplicate orders when the original request succeeds but its response does not reach the customer.
+The API client uses an eight-second timeout.
+
+The controlled lost-response scenario withholds the initial order response for twelve seconds, allowing the client to enter the recovery state.
+
+A retry using the original request ID retrieves the committed order without creating another order.
 
 ---
 
@@ -880,7 +901,7 @@ This workflow prevents duplicate orders when the original request succeeds but i
 
 FoodGo simulates delivery progression using server-side timestamps and stored status events.
 
-| Status | Approximate Time |
+| Status | Approximate Elapsed Time |
 |---|---|
 | Confirmed | 0 seconds |
 | Preparing | 15 seconds |
@@ -898,22 +919,21 @@ flowchart LR
 
 The backend calculates elapsed delivery stages when order information is requested.
 
-The tracking screen:
+The tracking screen supports:
 
-- Polls approximately every five seconds.
-- Suspends automatic polling while the application is inactive.
-- Refreshes when the application returns to the foreground.
-- Supports manual retry after request failures.
-- Displays stored status events.
-- Identifies cancelled orders separately.
+- Polling approximately every five seconds.
+- Refreshing when the application returns to the foreground.
+- Manual refresh and retry.
+- Displaying stored status events.
+- Identifying cancelled orders separately.
 
-Delivery tracking is simulated. No live location or GPS tracking service is used.
+Delivery progression is simulated using timestamps. Live GPS tracking is outside the project scope.
 
 ---
 
 ## Demo Data and Testing Scenarios
 
-### Default Menu
+### Default Menu Fixture
 
 | ID | Food Item | Category | Price | Available |
 |---|---|---|---:|---|
@@ -922,7 +942,7 @@ Delivery tracking is simulated. No live location or GPS tracking service is used
 | 3 | Cheese Pizza | Pizza | Rs. 450 | Yes |
 | 4 | Chicken Pizza | Pizza | Rs. 500 | No |
 
-Delivery fee: Rs. 50.
+Fixed delivery fee: Rs. 50.
 
 Menu fixture:
 
@@ -930,7 +950,7 @@ Menu fixture:
 backend/menu.json
 ```
 
-The backend reads the fixture during menu retrieval and checkout validation.
+The backend reads the menu fixture during menu retrieval and checkout validation.
 
 ### Scenario 1 — Successful Order
 
@@ -940,20 +960,18 @@ The backend reads the fixture during menu retrieval and checkout validation.
 4. Add the item to the cart.
 5. Open Checkout.
 6. Select Validate Checkout.
-7. Verify the calculated total.
+7. Verify the Rs. 450 total.
 8. Select Place Order.
-9. Verify the order confirmation and history.
+9. Verify the confirmation and order history.
 10. Open the delivery timeline.
 
 Expected calculation:
 
-| Description | Amount |
-|---|---:|
-| Chicken Burger | Rs. 200 |
-| Quantity | 2 |
-| Subtotal | Rs. 400 |
-| Delivery Fee | Rs. 50 |
-| **Total** | **Rs. 450** |
+```text
+2 × Rs. 200 = Rs. 400
+Delivery fee = Rs. 50
+Final total = Rs. 450
+```
 
 ### Scenario 2 — Price Change
 
@@ -962,65 +980,75 @@ Expected calculation:
 3. Change the price of item ID `1` from `200` to `220`.
 4. Save the file.
 5. Validate the existing cart.
-6. Review the previous and updated totals.
+6. Review the previous total of Rs. 450 and updated total of Rs. 490.
 7. Select Accept New Price.
-8. Select Place Order.
+8. Verify that Place Order becomes available.
+9. Complete the demonstration order if required.
 
-Expected calculation:
+Restore the original Rs. 200 price after testing.
 
-| Description | Original | Updated |
-|---|---:|---:|
-| Unit Price | Rs. 200 | Rs. 220 |
-| Quantity | 2 | 2 |
-| Subtotal | Rs. 400 | Rs. 440 |
-| Delivery Fee | Rs. 50 | Rs. 50 |
-| **Final Total** | **Rs. 450** | **Rs. 490** |
+Evidence:
 
-Restore the original fixture price after testing.
+- [Original total](./screenshots/original-total.jpeg)
+- [Price change warning](./screenshots/price-change.jpeg)
+- [Accepted updated total](./screenshots/updated-total.jpeg)
 
 ### Scenario 3 — Unavailable Food
 
-1. Add an available food item to the cart.
-2. Change its `available` property to `false` in `backend/menu.json`.
-3. Validate checkout.
-4. Verify that the backend rejects the unavailable item.
-5. Remove the unavailable item.
-6. Restore the original availability value.
+1. Add an available Beef Burger to the cart.
+2. Set its `available` property to `false` in `backend/menu.json`.
+3. Save the fixture.
+4. Validate the existing cart.
+5. Verify that checkout reports the unavailable item.
+6. Return to the cart and remove the item.
+7. Restore the original availability value.
+
+Evidence:
+
+- [Unavailable item warning](./screenshots/unavailable.jpeg)
+- [Sold-out food](./screenshots/sold-out.jpeg)
 
 ### Scenario 4 — Lost Response and Safe Retry
 
-Set the following mobile environment variable:
+Set the following mobile environment variable.
 
 ```dotenv
 EXPO_PUBLIC_DEMO_LOST_RESPONSE=1
 ```
 
-Restart Expo with:
+Restart Expo.
 
 ```bash
 npx expo start --clear
 ```
 
-For an APK demonstration, configure the flag in the build profile and rebuild the APK.
+1. Add two Chicken Burgers to the cart.
+2. Validate checkout.
+3. Select Place Order.
+4. Wait for the controlled response timeout.
+5. Verify that the pending checkout is retained.
+6. Select Retry Order.
+7. Verify that the original order is recovered.
+8. Open order history.
+9. Confirm that the retry did not create another order.
 
-1. Validate a valid checkout.
-2. Place the order.
-3. The backend commits the order and interrupts the response.
-4. Verify that the application retains the cart and pending request.
-5. Select Retry Order.
-6. Verify that the original order is recovered.
-7. Open order history.
-8. Confirm that exactly one new order exists.
+The backend log and SQLite order count can be used to verify the request ID and original order reference.
 
-Restore the original configuration after testing.
+Restore normal operation after testing.
 
 ```dotenv
 EXPO_PUBLIC_DEMO_LOST_RESPONSE=0
 ```
 
+Evidence:
+
+- [Retry order](./screenshots/retry.jpeg)
+- [Recovered order](./screenshots/order-recovered.jpeg)
+- [Order history after recovery](./screenshots/duplicate-prevention.jpeg)
+
 ### Scenario 5 — Expired Session
 
-Set:
+Set the following environment variable.
 
 ```dotenv
 EXPO_PUBLIC_DEMO_401=1
@@ -1030,62 +1058,107 @@ Restart Expo and open Order History or Order Tracking.
 
 The first order query uses an expired demonstration token. A subsequent retry uses the valid customer token.
 
-Expected outcome:
+Expected behaviour:
 
 - A readable session-expiration message.
 - A retry option.
-- Successful recovery using the valid demo token.
+- Successful recovery using the valid demonstration token.
 - Existing cart data remains available.
 
-Restore the original configuration after testing.
+Restore the configuration after testing.
 
 ```dotenv
 EXPO_PUBLIC_DEMO_401=0
 ```
+
+Evidence:
+
+- [Session expired](./screenshots/session-expired.jpeg)
 
 ### Scenario 6 — Network Interruption
 
 1. Add food items to the cart.
 2. Stop the backend using `Ctrl+C`.
 3. Refresh the menu or validate checkout.
-4. Verify the error message.
+4. Verify the network error message.
 5. Restart the backend using `npm start`.
 6. Select Retry.
 7. Verify successful recovery and retained cart data.
 
-### Scenario 7 — Cancelled Order
+Evidence:
 
-From the backend directory:
+- [Network error](./screenshots/network-error.jpeg)
+
+### Scenario 7 — Cart Persistence
+
+1. Add food items to the cart.
+2. Record the item quantities and subtotal.
+3. Completely close the application.
+4. Reopen the application.
+5. Open the cart.
+6. Verify that the saved items, quantities and draft prices remain available.
+
+Evidence:
+
+- [Cart before restart](./screenshots/cart-before-restart.jpeg)
+- [Cart after restart](./screenshots/cart-after-restart.jpeg)
+
+A continuous recording of application termination and relaunch provides additional evidence of persistence.
+
+### Scenario 8 — Cancelled Order
+
+Run the following command from the backend directory.
 
 ```bash
 node demo.js seed
 ```
 
-Open Order History and verify that the cancelled order is displayed with its original total and cancellation status.
+Open Order History and verify that the cancelled order displays its original total and cancellation status.
+
+Evidence:
+
+- [Cancelled order](./screenshots/cancelled.jpeg)
 
 ### Reset Demonstration Data
 
-Stop the backend before resetting the database.
+Stop the backend before resetting the demonstration database.
 
-From the backend directory:
+Run the following commands from the backend directory.
 
 ```bash
 node demo.js reset
-```
-
-```bash
 node demo.js seed
-```
-
-```bash
 npm start
 ```
 
-**Warning:** The reset command deletes all orders, order lines and status events from the selected demonstration database.
+**Warning:** The reset command permanently removes all orders, order lines and status events from the selected demonstration database.
 
-Restore any manually edited menu prices and availability values separately.
+Restore manually edited menu prices and availability values separately.
 
-For a completely fresh device demonstration, clear the test application's local storage only after resolving any pending checkout.
+Resolve any pending checkout before clearing application storage.
+
+---
+
+## Responsive UI
+
+FoodGo supports portrait mobile layouts with scrollable content and accessible navigation controls.
+
+The following Home screen captures demonstrate the layout at two different image resolutions.
+
+| Smaller Screen Capture | Larger Screen Capture |
+|:---:|:---:|
+| <img src="./screenshots/small-screen.png" width="240" alt="FoodGo smaller screen layout"> | <img src="./screenshots/large-screen.png" width="240" alt="FoodGo larger screen layout"> |
+| 1080 × 2400 | 1280 × 2856 |
+
+The captured screens demonstrate:
+
+- Consistent food card presentation.
+- Readable product names and prices.
+- Visible category controls.
+- Accessible bottom navigation.
+- Consistent application branding.
+
+Interactive testing across additional screens is documented separately in the test report.
 
 ---
 
@@ -1093,7 +1166,7 @@ For a completely fresh device demonstration, clear the test application's local 
 
 ### TypeScript Verification
 
-Run from the project root:
+Run from the project root.
 
 ```bash
 npm run typecheck
@@ -1101,13 +1174,13 @@ npm run typecheck
 
 ### Backend Automated Tests
 
-Run from the backend directory:
+Run from the backend directory.
 
 ```bash
 npm test
 ```
 
-To use an isolated in-memory SQLite database on macOS or Linux:
+For isolated testing with an in-memory SQLite database on macOS or Linux:
 
 ```bash
 FOODGO_DB=:memory: npm test
@@ -1115,42 +1188,48 @@ FOODGO_DB=:memory: npm test
 
 ### Android Bundle Verification
 
-Run from the project root:
+Run from the project root.
 
 ```bash
 npx expo export --platform android
 ```
 
-This command verifies Android JavaScript bundling and asset export. A separate native build is required to generate an installable APK.
+This command verifies Android JavaScript bundling and asset export.
+
+An EAS native build is required to generate an installable APK.
 
 ### Verification Summary
 
 | Verification | Result |
 |---|---|
-| Mobile dependency installation | PASS |
-| Backend dependency installation | PASS |
 | TypeScript compilation | PASS |
 | Android bundle export | PASS |
+| Backend automated test runner | PASS |
 | Backend health endpoint | PASS |
-| Menu data validation | PASS |
-| Unknown route handling | PASS |
+| Menu fixture validation | PASS |
+| Unknown API route handling | PASS |
 | Original checkout total | PASS |
 | Updated checkout total | PASS |
 | Stale-price rejection | PASS |
 | Unavailable-item rejection | PASS |
 | Lost-response backend simulation | PASS |
 | Duplicate order prevention | PASS |
+| Conflicting request rejection | PASS |
 | Customer ownership verification | PASS |
 | Invalid-token rejection | PASS |
+| Historical order total preservation | PASS |
+| Delivery progression logic | PASS |
 | Cancelled-order fixture | PASS |
+| Responsive Home screen evidence | Reviewed |
+| Native APK installation | Pending |
 
-The repository's automated HTTP smoke tests cover the health endpoint, menu fixture and unknown route handling.
+The repository's automated HTTP smoke tests cover the health endpoint, menu fixture and unknown routes.
 
 Additional checkout, recovery, authentication and ownership checks were performed separately using an isolated SQLite database.
 
-Native Android execution and manual interface testing are tracked separately.
+The additional verification scripts are outside the repository's standard `npm test` command.
 
-Detailed test cases, preconditions, expected outcomes, actual results and outstanding verification tasks are documented in [TEST_RESULTS.md](./TEST_RESULTS.md).
+Detailed test cases, actual results, evidence and remaining verification tasks are documented in [TEST_RESULTS.md](./TEST_RESULTS.md).
 
 ---
 
@@ -1160,30 +1239,38 @@ Detailed test cases, preconditions, expected outcomes, actual results and outsta
 - Customer identities and menu information are fictional.
 - The application uses a fixed delivery fee of Rs. 50.
 - The backend must remain available for checkout and order tracking.
-- Cart data is persisted locally, but the application does not provide complete offline ordering.
+- Cart data is persisted locally, but complete offline ordering is outside the project scope.
 - Customer authentication uses demonstration bearer tokens.
 - Delivery statuses are simulated using server-side timestamps.
-- Real payments, card storage and live GPS tracking are outside the project scope.
+- Real payments, payment credential storage and live GPS tracking are outside the project scope.
 - Remote food images depend on internet connectivity and include fallback handling.
 - The APK requires a reachable backend address configured during the build.
-- Local HTTP communication and permissive CORS are intended exclusively for trusted development environments.
+- Local HTTP communication and permissive CORS are intended for trusted development environments.
 - Advanced recovery from device-storage failures remains a limitation.
-- Automated test coverage currently focuses on backend smoke tests and separately executed API verification.
-- Full native-device verification requires a compatible Android testing environment.
+- Automated repository test coverage currently focuses on backend smoke tests.
+- Full native APK installation and device-level verification remain separate submission activities.
 
 ---
 
 ## AI and Development Tools Disclosure
 
-ChatGPT and GitHub Copilot were used during development for project planning, substantial code generation, debugging, implementation guidance, test preparation and documentation.
+ChatGPT and GitHub Copilot were used during development for project planning, substantial code generation, implementation guidance, debugging, test preparation and documentation.
 
-Verification activities included source code inspection, dependency installation, TypeScript compilation, Android bundle export and backend API testing.
+Development and verification activities included:
 
-The verification results and outstanding testing limitations are documented in [TEST_RESULTS.md](./TEST_RESULTS.md).
+- Application architecture planning.
+- React Native component implementation.
+- Backend API development.
+- Checkout and order recovery logic.
+- TypeScript compilation.
+- Android bundle export.
+- Backend API verification.
+- Test scenario preparation.
+- Documentation review.
+
+The verification results and remaining testing limitations are documented in [TEST_RESULTS.md](./TEST_RESULTS.md).
 
 The developer is responsible for understanding, maintaining and demonstrating the submitted implementation.
-
-AI assistance is disclosed in accordance with the assessment requirements.
 
 ---
 
@@ -1193,9 +1280,9 @@ AI assistance is disclosed in accordance with the assessment requirements.
 
 Aspiring Software Engineer | Mobile & Full-Stack Developer
 
-- **GitHub:** [masfak914-coder](https://github.com/masfak914-coder)
-- **Portfolio:** [View Portfolio](https://portfolio-kappa-olive-43.vercel.app)
-- **Project Repository:** [FoodGo](https://github.com/masfak914-coder/foodgo)
+- [GitHub Profile](https://github.com/masfak914-coder)
+- [Portfolio](https://portfolio-kappa-olive-43.vercel.app)
+- [FoodGo Repository](https://github.com/masfak914-coder/foodgo)
 
 ---
 
