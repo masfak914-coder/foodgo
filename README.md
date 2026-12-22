@@ -1,5 +1,4 @@
 # FoodGo — Food Ordering & Delivery Status
-# FoodGo — Food Ordering & Delivery Status
 
 ### APP-04 | Mobile Application Development Assessment
 
