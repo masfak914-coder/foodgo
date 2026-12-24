@@ -31,7 +31,7 @@ All menu items, customer identities and delivery activities are fictional. The a
 | Source Code | [GitHub Repository](https://github.com/masfak914-coder/foodgo) |
 | Test Results | [View Test Results](./TEST_RESULTS.md) |
 | Application Screenshots | [View Screenshots](./screenshots/) |
-| Android APK | Pending upload |
+| Android APK | [Download FoodGo APK](https://expo.dev/accounts/mohair/projects/foodgo/builds/6f5c28e6-9557-47f1-b56d-371c123e1537) |
 | Demonstration Video | Pending upload |
 | Developer Portfolio | [View Portfolio](https://portfolio-kappa-olive-43.vercel.app) |
 

@@ -1,6 +1,6 @@
 [
-  {"id":"1","name":"Chicken Burger","description":"Crispy chicken burger with fresh lettuce and special sauce.","price":200,"category":"Burgers","image":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600","available":true},
+  {"id":"1","name":"Chicken Burger","description":"Crispy chicken burger with fresh lettuce and special sauce.","price":220,"category":"Burgers","image":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600","available":true},
   {"id":"2","name":"Beef Burger","description":"Juicy beef burger with cheese and fresh vegetables.","price":350,"category":"Burgers","image":"https://images.unsplash.com/photo-1550547660-d9450f859349?w=600","available":true},
-  {"id":"3","name":"Cheese Pizza","description":"Delicious pizza topped with melted mozzarella cheese.","price":450,"category":"Pizza","image":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600","available":true},
+  {"id":"3","name":"Cheese Pizza","description":"Delicious pizza topped with melted mozzarella cheese.","price":450,"category":"Pizza","image":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600","available":false},
   {"id":"4","name":"Chicken Pizza","description":"Fresh pizza with chicken, cheese and vegetables.","price":500,"category":"Pizza","image":"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600","available":false}
 ]
