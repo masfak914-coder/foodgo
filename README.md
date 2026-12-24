@@ -32,7 +32,7 @@ All menu items, customer identities and delivery activities are fictional. The a
 | Test Results | [View Test Results](./TEST_RESULTS.md) |
 | Application Screenshots | [View Screenshots](./screenshots/) |
 | Android APK | [Download FoodGo APK](https://expo.dev/accounts/mohair/projects/foodgo/builds/6f5c28e6-9557-47f1-b56d-371c123e1537) |
-| Demonstration Video | Pending upload |
+| Demonstration Video | [Watch Demonstration Video](https://drive.google.com/file/d/1-3nUeMOa1XWyqjSGT5FPzs9mUF-vkALC/view?usp=sharing)
 | Developer Portfolio | [View Portfolio](https://portfolio-kappa-olive-43.vercel.app) |
 
 ---
